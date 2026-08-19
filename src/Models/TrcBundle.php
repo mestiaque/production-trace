@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TrcBundle extends Model
@@ -60,6 +61,16 @@ class TrcBundle extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function qcInspections(): HasMany
+    {
+        return $this->hasMany(TrcBundleQcInspection::class, 'bundle_id');
+    }
+
+    public function replacementCuttings(): HasMany
+    {
+        return $this->hasMany(TrcReplacementCutting::class, 'bundle_id');
+    }
+
     public function scopeOfStage(Builder $query, string $stage): Builder
     {
         return $query->where('current_stage', $stage);
@@ -68,5 +79,10 @@ class TrcBundle extends Model
     public function shortageQty(): int
     {
         return max(0, $this->bundle_qty - $this->ok_qty - $this->replaced_qty);
+    }
+
+    public function isComplete(): bool
+    {
+        return $this->status === 'complete';
     }
 }

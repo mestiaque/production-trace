@@ -21,6 +21,13 @@
                     <span class="badge bg-secondary ms-2">Printed {{ $barcode->printed_count }}×</span>
                 </div>
 
+                @if($barcode->type === 'bundle' && $barcode->barcodeable && ! $barcode->barcodeable->isComplete())
+                    <div class="alert alert-danger fw-bold">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        INCOMPLETE — shortage {{ $barcode->barcodeable->shortageQty() }} pcs. This bundle cannot move to the next stage until replacement cutting covers the shortage.
+                    </div>
+                @endif
+
                 <div class="row mb-3">
                     @forelse($details as $label => $value)
                         <div class="col-md-4 mb-2"><strong>{{ $label }}:</strong> {{ $value ?? '-' }}</div>

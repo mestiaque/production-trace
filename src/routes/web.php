@@ -19,6 +19,8 @@ use ME\ProductionTrace\Http\Controllers\TrcPartController;
 use ME\ProductionTrace\Http\Controllers\TrcProductController;
 use ME\ProductionTrace\Http\Controllers\TrcProductionPlanController;
 use ME\ProductionTrace\Http\Controllers\TrcProductionPlanImportController;
+use ME\ProductionTrace\Http\Controllers\TrcBundleQcController;
+use ME\ProductionTrace\Http\Controllers\TrcReplacementCuttingController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -66,6 +68,16 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::resource('cuttings', TrcCuttingController::class)
             ->only(['index', 'create', 'store', 'show'])
             ->names('cuttings');
+
+        // Phase 6 — Bundle QC (scan) + Replacement Cutting + Completeness
+        // Gate (see work/prompt2.md §16, P6, Module 04).
+        Route::get('bundle-qc', [TrcBundleQcController::class, 'index'])->name('bundle-qc.index');
+        Route::post('bundle-qc/resolve', [TrcBundleQcController::class, 'resolve'])->name('bundle-qc.resolve');
+        Route::get('bundle-qc/create', [TrcBundleQcController::class, 'create'])->name('bundle-qc.create');
+        Route::post('bundle-qc', [TrcBundleQcController::class, 'store'])->name('bundle-qc.store');
+        Route::get('bundle-qc/{inspection}', [TrcBundleQcController::class, 'show'])->name('bundle-qc.show');
+        Route::get('replacement-cuttings', [TrcReplacementCuttingController::class, 'index'])->name('replacement-cuttings.index');
+        Route::post('replacement-cuttings/{replacement_cutting}/record-cut', [TrcReplacementCuttingController::class, 'recordCut'])->name('replacement-cuttings.record-cut');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

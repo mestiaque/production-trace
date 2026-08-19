@@ -35,6 +35,8 @@ return [
                     'children'   => [
                         ['title' => 'Cuttings', 'icon' => 'fa-solid fa-scissors', 'icon_color' => 'text-purple', 'permission' => 'trc_cutting', 'route' => "$base/cuttings"],
                         ['title' => 'Bundles', 'icon' => 'fa-solid fa-box-archive', 'icon_color' => 'text-purple', 'permission' => 'trc_cutting', 'route' => "$base/bundles"],
+                        ['title' => 'Bundle QC (Scan)', 'icon' => 'fa-solid fa-magnifying-glass-chart', 'icon_color' => 'text-purple', 'permission' => 'trc_bundle_qc', 'route' => "$base/bundle-qc"],
+                        ['title' => 'Replacement Cutting', 'icon' => 'fa-solid fa-rotate', 'icon_color' => 'text-purple', 'permission' => 'trc_replacement_cutting', 'route' => "$base/replacement-cuttings"],
                     ],
                 ],
                 [

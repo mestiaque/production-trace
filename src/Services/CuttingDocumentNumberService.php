@@ -30,4 +30,11 @@ class CuttingDocumentNumberService
 
         return "BDL{$cutDigits}-{$partCode}-{$sizeCode}-{$seq}";
     }
+
+    public function nextReplacementRefNo(): string
+    {
+        $year = now()->format('y');
+
+        return "RPC-{$year}-" . $this->sequences->next('replacement_cutting', 5, true);
+    }
 }

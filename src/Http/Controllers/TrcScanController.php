@@ -87,6 +87,17 @@ class TrcScanController extends Controller
                 'Floor' => $model->floor,
                 'Capacity/Hr' => $model->capacity_per_hour,
             ],
+            'bundle' => [
+                'Cutting' => $model->cutting?->cut_no,
+                'Part' => $model->part?->name,
+                'Size' => $model->size?->name,
+                'Bundle Qty' => $model->bundle_qty,
+                'OK Qty' => $model->ok_qty,
+                'Reject Qty' => $model->reject_qty,
+                'Shortage' => $model->shortageQty(),
+                'QC Status' => ucfirst($model->qc_status),
+                'Status' => ucfirst($model->status),
+            ],
             default => [],
         };
     }
