@@ -40,6 +40,15 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'Embroidery & Print',
+                    'icon'       => 'fa-solid fa-stamp',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Process Jobs', 'icon' => 'fa-solid fa-stamp', 'icon_color' => 'text-purple', 'permission' => 'trc_part_process', 'route' => "$base/part-process-jobs"],
+                    ],
+                ],
+                [
                     'title'      => 'Masters',
                     'icon'       => 'fa-solid fa-database',
                     'icon_color' => 'text-purple',

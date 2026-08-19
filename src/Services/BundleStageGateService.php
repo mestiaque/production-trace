@@ -28,4 +28,27 @@ class BundleStageGateService
             throw new BundleIncompleteException("Bundle {$bundle->bundle_no} is INCOMPLETE — shortage of {$bundle->shortageQty()} pcs. It cannot move to the next stage until replacement cutting covers the shortage.");
         }
     }
+
+    /**
+     * work/prompt2.md §6 Module 05: only bundles flagged for the given
+     * process may be issued there, and only once the completeness gate
+     * above passes and the bundle isn't already open in another job for
+     * this same process.
+     */
+    public function assertIssuableToProcess(TrcBundle $bundle, string $processType): void
+    {
+        $this->assertIssuable($bundle);
+
+        if (! $bundle->requiresProcess($processType)) {
+            throw new \RuntimeException("Bundle {$bundle->bundle_no}'s part does not require {$processType}.");
+        }
+
+        $alreadyOpen = $bundle->processJobItems()
+            ->whereHas('job', fn ($q) => $q->where('process_type', $processType)->whereIn('status', ['issued', 'partial_received']))
+            ->exists();
+
+        if ($alreadyOpen) {
+            throw new \RuntimeException("Bundle {$bundle->bundle_no} is already open in an unclosed {$processType} job.");
+        }
+    }
 }

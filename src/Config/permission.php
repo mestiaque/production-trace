@@ -24,6 +24,10 @@ return [
         ],
         'trc_bundle_qc' => ['label' => 'Bundle QC', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_replacement_cutting' => ['label' => 'Replacement Cutting', 'permissions' => ['list' => 'List', 'edit' => 'Record Cut', 'all' => 'All']],
+        'trc_part_process' => [
+            'label' => 'Embroidery & Print Jobs',
+            'permissions' => ['list' => 'List', 'add' => 'Create/Issue', 'view' => 'View', 'receive' => 'Receive', 'qc' => 'QC', 'edit' => 'Close Job', 'all' => 'All'],
+        ],
         'trc_fabric_receipt' => ['label' => 'Fabric Receipt & Rolls', 'permissions' => $crud],
         'trc_fabric_inspection' => ['label' => 'Fabric QC (4-Point)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_fabric_issue' => ['label' => 'Fabric Issue to Cutting', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],

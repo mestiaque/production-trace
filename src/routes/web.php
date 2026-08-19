@@ -20,6 +20,7 @@ use ME\ProductionTrace\Http\Controllers\TrcProductController;
 use ME\ProductionTrace\Http\Controllers\TrcProductionPlanController;
 use ME\ProductionTrace\Http\Controllers\TrcProductionPlanImportController;
 use ME\ProductionTrace\Http\Controllers\TrcBundleQcController;
+use ME\ProductionTrace\Http\Controllers\TrcPartProcessJobController;
 use ME\ProductionTrace\Http\Controllers\TrcReplacementCuttingController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
@@ -78,6 +79,18 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::get('bundle-qc/{inspection}', [TrcBundleQcController::class, 'show'])->name('bundle-qc.show');
         Route::get('replacement-cuttings', [TrcReplacementCuttingController::class, 'index'])->name('replacement-cuttings.index');
         Route::post('replacement-cuttings/{replacement_cutting}/record-cut', [TrcReplacementCuttingController::class, 'recordCut'])->name('replacement-cuttings.record-cut');
+
+        // Phase 7 — Embroidery & Part Print (see work/prompt2.md §16, P7,
+        // Module 05). Action routes are registered before the resource so
+        // "{job}/add-bundle" etc. never collide with the {job} wildcard.
+        Route::post('part-process-jobs/{job}/add-bundle', [TrcPartProcessJobController::class, 'addBundle'])->name('part-process-jobs.add-bundle');
+        Route::post('part-process-jobs/{job}/close', [TrcPartProcessJobController::class, 'close'])->name('part-process-jobs.close');
+        Route::post('part-process-job-items/{item}/receive', [TrcPartProcessJobController::class, 'receive'])->name('part-process-job-items.receive');
+        Route::post('part-process-jobs/qc', [TrcPartProcessJobController::class, 'qc'])->name('part-process-jobs.qc');
+        Route::resource('part-process-jobs', TrcPartProcessJobController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['part-process-jobs' => 'job'])
+            ->names('part-process-jobs');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

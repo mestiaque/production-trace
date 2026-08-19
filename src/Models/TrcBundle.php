@@ -71,6 +71,20 @@ class TrcBundle extends Model
         return $this->hasMany(TrcReplacementCutting::class, 'bundle_id');
     }
 
+    public function processJobItems(): HasMany
+    {
+        return $this->hasMany(TrcPartProcessJobItem::class, 'bundle_id');
+    }
+
+    public function requiresProcess(string $processType): bool
+    {
+        return match ($processType) {
+            'embroidery' => (bool) $this->requires_embroidery,
+            'print' => (bool) $this->requires_print,
+            default => false,
+        };
+    }
+
     public function scopeOfStage(Builder $query, string $stage): Builder
     {
         return $query->where('current_stage', $stage);
