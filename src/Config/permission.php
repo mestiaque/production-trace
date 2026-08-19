@@ -31,6 +31,7 @@ return [
         'trc_sewing_input' => ['label' => 'Sewing Input Scan', 'permissions' => ['add' => 'Scan', 'all' => 'All']],
         'trc_sewing_output' => ['label' => 'Sewing Output Scan', 'permissions' => ['add' => 'Scan', 'all' => 'All']],
         'trc_sewing_board' => ['label' => 'Sewing Target Board', 'permissions' => ['view' => 'View', 'edit' => 'Set Target', 'all' => 'All']],
+        'trc_sewing_qc' => ['label' => 'Sewing QC (Inline/Endline)', 'permissions' => ['add' => 'Inspect', 'view' => 'View Reports', 'all' => 'All']],
         'trc_fabric_receipt' => ['label' => 'Fabric Receipt & Rolls', 'permissions' => $crud],
         'trc_fabric_inspection' => ['label' => 'Fabric QC (4-Point)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_fabric_issue' => ['label' => 'Fabric Issue to Cutting', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],

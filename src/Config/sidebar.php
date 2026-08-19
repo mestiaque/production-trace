@@ -57,6 +57,10 @@ return [
                         ['title' => 'Bundle Input Scan', 'icon' => 'fa-solid fa-arrow-right-to-bracket', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_input', 'route' => "$base/sewing-inputs"],
                         ['title' => 'Piece Output Scan', 'icon' => 'fa-solid fa-arrow-right-from-bracket', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_output', 'route' => "$base/sewing-outputs"],
                         ['title' => 'Target vs Output Board', 'icon' => 'fa-solid fa-chart-column', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_board', 'route' => "$base/sewing-board"],
+                        ['title' => 'Sewing QC — Endline Scan', 'icon' => 'fa-solid fa-magnifying-glass', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_qc', 'route' => "$base/sewing-qc/endline"],
+                        ['title' => 'Sewing QC — Inline Batch', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_qc', 'route' => "$base/sewing-qc/inline"],
+                        ['title' => 'DHU / Pareto Report', 'icon' => 'fa-solid fa-chart-pie', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_qc', 'route' => "$base/sewing-qc/report"],
+                        ['title' => 'Rework Logs', 'icon' => 'fa-solid fa-rotate-left', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_qc', 'route' => "$base/rework-logs"],
                     ],
                 ],
                 [

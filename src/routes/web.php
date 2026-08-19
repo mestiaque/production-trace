@@ -25,6 +25,7 @@ use ME\ProductionTrace\Http\Controllers\TrcReplacementCuttingController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingBoardController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingInputController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingOutputController;
+use ME\ProductionTrace\Http\Controllers\TrcSewingQcController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -102,6 +103,14 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::post('sewing-outputs', [TrcSewingOutputController::class, 'store'])->name('sewing-outputs.store');
         Route::get('sewing-board', [TrcSewingBoardController::class, 'index'])->name('sewing-board.index');
         Route::post('sewing-board/target', [TrcSewingBoardController::class, 'setTarget'])->name('sewing-board.set-target');
+
+        // Phase 9 — Sewing QC, DHU, Rework (see work/prompt2.md §16, P9, Module 07).
+        Route::get('sewing-qc/endline', [TrcSewingQcController::class, 'endline'])->name('sewing-qc.endline');
+        Route::post('sewing-qc/endline', [TrcSewingQcController::class, 'endlineStore'])->name('sewing-qc.endline.store');
+        Route::get('sewing-qc/inline', [TrcSewingQcController::class, 'inline'])->name('sewing-qc.inline');
+        Route::post('sewing-qc/inline', [TrcSewingQcController::class, 'inlineStore'])->name('sewing-qc.inline.store');
+        Route::get('sewing-qc/report', [TrcSewingQcController::class, 'report'])->name('sewing-qc.report');
+        Route::get('rework-logs', [TrcSewingQcController::class, 'reworkLogs'])->name('rework-logs.index');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"
