@@ -20,7 +20,7 @@
         }
     },
     "require": {
-        "mestiaque/merchandising": "dev-master"
+        "mestiaque/merchandising": "dev-main"
     },
     "extra": {
         "laravel": {
