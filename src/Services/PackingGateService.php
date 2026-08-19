@@ -20,11 +20,19 @@ class PackingGateService
         if ($garment->status === 'rework') {
             throw new \RuntimeException("Piece {$garment->code} is in rework and cannot be packed.");
         }
-        if ($garment->current_stage !== 'finishing_qc') {
-            throw new \RuntimeException("Piece {$garment->code} has not passed Finishing yet (current stage: {$garment->current_stage}) — it cannot be packed.");
-        }
+
+        // Checked before the stage check: once a piece is packed its
+        // current_stage moves off "finishing_qc" (to "packed"), so
+        // re-scanning it would otherwise report a misleading "not passed
+        // Finishing yet" instead of the actual already-packed reason —
+        // the same class of bug fixed in P8's SewingInputService and
+        // P10's GarmentStageGateService.
         if ($garment->cartonUnit()->exists()) {
             throw new \RuntimeException("Piece {$garment->code} is already packed into a carton.");
+        }
+
+        if ($garment->current_stage !== 'finishing_qc') {
+            throw new \RuntimeException("Piece {$garment->code} has not passed Finishing yet (current stage: {$garment->current_stage}) — it cannot be packed.");
         }
     }
 }
