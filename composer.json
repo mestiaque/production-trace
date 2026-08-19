@@ -1,0 +1,35 @@
+{
+    "name": "mestiaque/production-trace",
+    "description": "Barcode-level garments production traceability module for Laravel (by M. Estiaque Ahmed Khan)",
+    "type": "library",
+    "keywords": [
+        "Laravel",
+        "ProductionTrace",
+        "Estiaque"
+    ],
+    "authors": [
+        {
+            "name": "M. Estiaque Ahmed Khan",
+            "email": "info@mestiaque.com",
+            "homepage": "https://mestiaque.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "ME\\ProductionTrace\\": "src/"
+        }
+    },
+    "require": {
+        "mestiaque/merchandising": "dev-master"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ME\\ProductionTrace\\ProductionTraceServiceProvider"
+            ]
+        }
+    },
+    "license": "MIT",
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

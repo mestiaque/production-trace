@@ -1,0 +1,42 @@
+<?php
+
+$base = '/admin/production-trace';
+
+return [
+    [
+        'group_title' => '',
+        [
+            'title'      => 'Production Trace',
+            'icon'       => 'fa-solid fa-barcode',
+            'icon_color' => 'text-purple',
+            'permission' => '',
+            'order'      => 12,
+            'children'   => [
+                [
+                    'title'      => 'Masters',
+                    'icon'       => 'fa-solid fa-database',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Seasons', 'icon' => 'fa-solid fa-snowflake', 'icon_color' => 'text-purple', 'permission' => 'trc_season', 'route' => "$base/seasons"],
+                        ['title' => 'Products', 'icon' => 'fa-solid fa-shirt', 'icon_color' => 'text-purple', 'permission' => 'trc_product', 'route' => "$base/products"],
+                        ['title' => 'Size Groups', 'icon' => 'fa-solid fa-ruler', 'icon_color' => 'text-purple', 'permission' => 'trc_size_group', 'route' => "$base/size-groups"],
+                        ['title' => 'Fabrics', 'icon' => 'fa-solid fa-scroll', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric', 'route' => "$base/fabrics"],
+                        ['title' => 'Trims', 'icon' => 'fa-solid fa-thumbtack', 'icon_color' => 'text-purple', 'permission' => 'trc_trim', 'route' => "$base/trims"],
+                        ['title' => 'Parts', 'icon' => 'fa-solid fa-puzzle-piece', 'icon_color' => 'text-purple', 'permission' => 'trc_part', 'route' => "$base/parts"],
+                        ['title' => 'Style ↔ Part Mapping', 'icon' => 'fa-solid fa-link', 'icon_color' => 'text-purple', 'permission' => 'trc_style_part', 'route' => "$base/style-parts"],
+                        ['title' => 'Lines', 'icon' => 'fa-solid fa-diagram-project', 'icon_color' => 'text-purple', 'permission' => 'trc_line', 'route' => "$base/lines"],
+                        ['title' => 'Operators', 'icon' => 'fa-solid fa-user-gear', 'icon_color' => 'text-purple', 'permission' => 'trc_operator', 'route' => "$base/operators"],
+                        ['title' => 'Departments', 'icon' => 'fa-solid fa-sitemap', 'icon_color' => 'text-purple', 'permission' => 'trc_department', 'route' => "$base/departments"],
+                        ['title' => 'Defect Types', 'icon' => 'fa-solid fa-bug', 'icon_color' => 'text-purple', 'permission' => 'trc_defect_type', 'route' => "$base/defect-types"],
+                        ['title' => 'Vendors', 'icon' => 'fa-solid fa-truck-field', 'icon_color' => 'text-purple', 'permission' => 'trc_vendor', 'route' => "$base/vendors"],
+                        ['title' => 'Warehouses', 'icon' => 'fa-solid fa-warehouse', 'icon_color' => 'text-purple', 'permission' => 'trc_warehouse', 'route' => "$base/warehouses"],
+                        ['title' => 'Locations', 'icon' => 'fa-solid fa-location-dot', 'icon_color' => 'text-purple', 'permission' => 'trc_location', 'route' => "$base/locations"],
+                        ['title' => 'Machines', 'icon' => 'fa-solid fa-gears', 'icon_color' => 'text-purple', 'permission' => 'trc_machine', 'route' => "$base/machines"],
+                        ['title' => 'Workflow Stages', 'icon' => 'fa-solid fa-route', 'icon_color' => 'text-purple', 'permission' => 'trc_workflow_stage', 'route' => "$base/workflow-stages"],
+                    ],
+                ],
+            ],
+        ],
+    ],
+];
