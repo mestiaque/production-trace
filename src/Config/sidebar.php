@@ -56,6 +56,7 @@ return [
                     'children'   => [
                         ['title' => 'Finishing Scan', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_finishing', 'route' => "$base/finishing"],
                         ['title' => 'Internal Final QC (AQL)', 'icon' => 'fa-solid fa-clipboard-check', 'icon_color' => 'text-purple', 'permission' => 'trc_internal_final_qc', 'route' => "$base/internal-final-qc"],
+                        ['title' => 'Buyer Inspection & Approval', 'icon' => 'fa-solid fa-user-tie', 'icon_color' => 'text-purple', 'permission' => 'trc_buyer_inspection', 'route' => "$base/buyer-inspections"],
                     ],
                 ],
                 [

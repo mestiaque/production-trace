@@ -44,6 +44,8 @@ return [
             'permissions' => ['add' => 'Scan/Checklist', 'clear_metal' => 'Clear Metal Block', 'all' => 'All'],
         ],
         'trc_internal_final_qc' => ['label' => 'Internal Final QC (AQL)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
+        'trc_buyer_inspection' => ['label' => 'Buyer Final QC / Inspection', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
+        'trc_buyer_approval' => ['label' => 'Buyer Approval / Release', 'permissions' => ['add' => 'Approve/Release', 'all' => 'All']],
         'trc_fabric_receipt' => ['label' => 'Fabric Receipt & Rolls', 'permissions' => $crud],
         'trc_fabric_inspection' => ['label' => 'Fabric QC (4-Point)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_fabric_issue' => ['label' => 'Fabric Issue to Cutting', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],

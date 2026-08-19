@@ -29,6 +29,7 @@ use ME\ProductionTrace\Http\Controllers\TrcSewingQcController;
 use ME\ProductionTrace\Http\Controllers\TrcGarmentProcessJobController;
 use ME\ProductionTrace\Http\Controllers\TrcFinishingController;
 use ME\ProductionTrace\Http\Controllers\TrcInternalFinalQcController;
+use ME\ProductionTrace\Http\Controllers\TrcBuyerInspectionController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -139,6 +140,15 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
             ->only(['index', 'create', 'store', 'show'])
             ->parameters(['internal-final-qc' => 'inspection'])
             ->names('internal-final-qc');
+
+        // Phase 12 — Buyer Final QC + Approval/Release (see work/prompt2.md
+        // §16, P12, Modules 11 + 12).
+        Route::post('buyer-inspections/{inspection}/re-inspect', [TrcBuyerInspectionController::class, 'reInspectCreate'])->name('buyer-inspections.re-inspect');
+        Route::post('buyer-inspections/{inspection}/approve', [TrcBuyerInspectionController::class, 'approve'])->name('buyer-inspections.approve');
+        Route::resource('buyer-inspections', TrcBuyerInspectionController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['buyer-inspections' => 'inspection'])
+            ->names('buyer-inspections');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"
