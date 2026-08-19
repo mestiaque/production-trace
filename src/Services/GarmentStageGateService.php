@@ -37,16 +37,20 @@ class GarmentStageGateService
             throw new \RuntimeException("Piece {$garment->code} is rejected and cannot be issued to {$processType}.");
         }
 
-        if ($garment->current_stage !== 'sewing_qc') {
-            throw new \RuntimeException("Piece {$garment->code} has not passed Sewing QC yet (current stage: {$garment->current_stage}) — it cannot be issued to {$processType}.");
-        }
-
+        // Checked before the stage check: once a piece is issued its
+        // current_stage moves off "sewing_qc" (to "washing"/"printing"),
+        // so re-issuing it would otherwise report a misleading "not
+        // passed Sewing QC yet" instead of the actual reason.
         $alreadyOpen = $garment->processJobItems()
             ->whereHas('job', fn ($q) => $q->where('process_type', $processType)->whereIn('status', ['issued', 'partial_received']))
             ->exists();
 
         if ($alreadyOpen) {
             throw new \RuntimeException("Piece {$garment->code} is already open in an unclosed {$processType} job.");
+        }
+
+        if ($garment->current_stage !== 'sewing_qc') {
+            throw new \RuntimeException("Piece {$garment->code} has not passed Sewing QC yet (current stage: {$garment->current_stage}) — it cannot be issued to {$processType}.");
         }
     }
 }
