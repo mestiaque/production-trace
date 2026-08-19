@@ -30,6 +30,8 @@ use ME\ProductionTrace\Http\Controllers\TrcGarmentProcessJobController;
 use ME\ProductionTrace\Http\Controllers\TrcFinishingController;
 use ME\ProductionTrace\Http\Controllers\TrcInternalFinalQcController;
 use ME\ProductionTrace\Http\Controllers\TrcBuyerInspectionController;
+use ME\ProductionTrace\Http\Controllers\TrcPackingListController;
+use ME\ProductionTrace\Http\Controllers\TrcCartonController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -51,6 +53,7 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::post('scan/{barcode}/reprint', [TrcScanController::class, 'reprint'])->name('scan.reprint');
         Route::get('operators/{operator}/card', [TrcLabelController::class, 'operatorCard'])->name('operators.card');
         Route::get('production-plans/{plan}/labels/pdf', [TrcLabelController::class, 'garmentLabels'])->name('production-plans.labels.pdf');
+        Route::get('cartons/{carton}/label', [TrcLabelController::class, 'carton'])->name('cartons.label');
 
         // Phase 4 — Fabric Receive, 4-Point QC, Roll Label, Issue to Cutting
         // (see work/prompt2.md §16, P4).
@@ -149,6 +152,21 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
             ->only(['index', 'create', 'store', 'show'])
             ->parameters(['buyer-inspections' => 'inspection'])
             ->names('buyer-inspections');
+
+        // Phase 13 — Packing List, Carton Packing Scan, Carton Label (see
+        // work/prompt2.md §16, P13, Module 13).
+        Route::post('packing-lists/{packing_list}/ratios', [TrcPackingListController::class, 'setRatios'])->name('packing-lists.ratios');
+        Route::post('packing-lists/{packing_list}/open-carton', [TrcPackingListController::class, 'openCarton'])->name('packing-lists.open-carton');
+        Route::post('packing-lists/{packing_list}/complete', [TrcPackingListController::class, 'complete'])->name('packing-lists.complete');
+        Route::resource('packing-lists', TrcPackingListController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['packing-lists' => 'packing_list'])
+            ->names('packing-lists');
+
+        Route::get('cartons/{carton}', [TrcCartonController::class, 'show'])->name('cartons.show');
+        Route::post('cartons/{carton}/scan', [TrcCartonController::class, 'scan'])->name('cartons.scan');
+        Route::post('cartons/{carton}/close', [TrcCartonController::class, 'close'])->name('cartons.close');
+        Route::post('cartons/{carton}/reopen', [TrcCartonController::class, 'reopen'])->name('cartons.reopen');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

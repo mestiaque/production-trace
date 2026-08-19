@@ -60,6 +60,15 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'Packing',
+                    'icon'       => 'fa-solid fa-box',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Packing Lists', 'icon' => 'fa-solid fa-box', 'icon_color' => 'text-purple', 'permission' => 'trc_packing_list', 'route' => "$base/packing-lists"],
+                    ],
+                ],
+                [
                     'title'      => 'Sewing',
                     'icon'       => 'fa-solid fa-shirt',
                     'icon_color' => 'text-purple',

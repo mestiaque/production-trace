@@ -46,6 +46,12 @@ return [
         'trc_internal_final_qc' => ['label' => 'Internal Final QC (AQL)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_buyer_inspection' => ['label' => 'Buyer Final QC / Inspection', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_buyer_approval' => ['label' => 'Buyer Approval / Release', 'permissions' => ['add' => 'Approve/Release', 'all' => 'All']],
+        'trc_packing_list' => ['label' => 'Packing Lists', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
+        'trc_carton' => [
+            'label' => 'Carton Packing',
+            // 'approve' gates reopening a closed carton — see CartonService::reopenCarton().
+            'permissions' => ['list' => 'List', 'add' => 'Scan/Close', 'view' => 'View', 'approve' => 'Reopen Carton', 'all' => 'All'],
+        ],
         'trc_fabric_receipt' => ['label' => 'Fabric Receipt & Rolls', 'permissions' => $crud],
         'trc_fabric_inspection' => ['label' => 'Fabric QC (4-Point)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_fabric_issue' => ['label' => 'Fabric Issue to Cutting', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],

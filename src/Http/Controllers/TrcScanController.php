@@ -98,6 +98,12 @@ class TrcScanController extends Controller
                 'QC Status' => ucfirst($model->qc_status),
                 'Status' => ucfirst($model->status),
             ],
+            'carton' => [
+                'Packing List' => $model->packingList?->pl_no,
+                'Style/PO' => trim(($model->packingList?->planLine?->planStyle?->style_name ?? '') . ' / ' . ($model->packingList?->planLine?->po_number ?? '')),
+                'Total Qty' => $model->total_qty,
+                'Status' => ucfirst($model->status),
+            ],
             default => [],
         };
     }

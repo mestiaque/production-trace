@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TrcGarmentUnit extends Model
@@ -48,6 +49,16 @@ class TrcGarmentUnit extends Model
     public function finishingRecords(): HasMany
     {
         return $this->hasMany(TrcFinishingRecord::class, 'garment_unit_id');
+    }
+
+    public function cartonUnit(): HasOne
+    {
+        return $this->hasOne(TrcCartonGarmentUnit::class, 'garment_unit_id');
+    }
+
+    public function carton(): BelongsTo
+    {
+        return $this->belongsTo(TrcCarton::class, 'carton_id');
     }
 
     public function scopeActive(Builder $query): Builder

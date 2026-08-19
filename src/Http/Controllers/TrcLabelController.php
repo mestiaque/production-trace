@@ -6,6 +6,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use ME\ProductionTrace\Models\TrcBundle;
+use ME\ProductionTrace\Models\TrcCarton;
 use ME\ProductionTrace\Models\TrcCutting;
 use ME\ProductionTrace\Models\TrcFabricRoll;
 use ME\ProductionTrace\Models\TrcGarmentUnit;
@@ -98,6 +99,29 @@ class TrcLabelController extends Controller
         ])->setPaper('a4');
 
         return $pdf->stream("bundle-labels-{$cutting->cut_no}.pdf");
+    }
+
+    public function carton(TrcCarton $carton, BarcodeService $barcodes): Response
+    {
+        $this->authorize('trc_carton.view');
+
+        $carton->load(['packingList.planLine.planStyle', 'packingList.planLine.color', 'packingList.buyer', 'items.size']);
+
+        $barcode = $barcodes->resolve($carton->code);
+        if (! $barcode) {
+            abort(404, 'This carton has no active barcode.');
+        }
+
+        $barcodes->reprint($barcode, auth()->user(), 1, 'Carton label print');
+
+        $png = base64_encode((new BarcodeGeneratorPNG())->getBarcode($carton->code, BarcodeGeneratorPNG::TYPE_CODE_128, 2, 60));
+
+        $pdf = Pdf::loadView('production-trace::admin.labels.carton', [
+            'carton' => $carton,
+            'barcodePng' => $png,
+        ])->setPaper([0, 0, 283.5, 141.7]); // 100x50mm in points
+
+        return $pdf->stream("carton-{$carton->code}.pdf");
     }
 
     public function operatorCard(TrcOperator $operator, BarcodeService $barcodes): Response
