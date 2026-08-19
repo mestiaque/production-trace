@@ -32,6 +32,9 @@ use ME\ProductionTrace\Http\Controllers\TrcInternalFinalQcController;
 use ME\ProductionTrace\Http\Controllers\TrcBuyerInspectionController;
 use ME\ProductionTrace\Http\Controllers\TrcPackingListController;
 use ME\ProductionTrace\Http\Controllers\TrcCartonController;
+use ME\ProductionTrace\Http\Controllers\TrcFgReceiptController;
+use ME\ProductionTrace\Http\Controllers\TrcFgStockController;
+use ME\ProductionTrace\Http\Controllers\TrcShipmentController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -167,6 +170,22 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::post('cartons/{carton}/scan', [TrcCartonController::class, 'scan'])->name('cartons.scan');
         Route::post('cartons/{carton}/close', [TrcCartonController::class, 'close'])->name('cartons.close');
         Route::post('cartons/{carton}/reopen', [TrcCartonController::class, 'reopen'])->name('cartons.reopen');
+
+        // Phase 14 — FG Store & Dispatch (see work/prompt2.md §16, P14, Module 14).
+        Route::get('fg-stock', [TrcFgStockController::class, 'index'])->name('fg-stock.index');
+        Route::post('fg-receipts/create', [TrcFgReceiptController::class, 'create'])->name('fg-receipts.create');
+        Route::post('fg-receipts/{receipt}/scan', [TrcFgReceiptController::class, 'scan'])->name('fg-receipts.scan');
+        Route::resource('fg-receipts', TrcFgReceiptController::class)
+            ->only(['index', 'show'])
+            ->parameters(['fg-receipts' => 'receipt'])
+            ->names('fg-receipts');
+
+        Route::post('shipments/{shipment}/add-carton', [TrcShipmentController::class, 'addCarton'])->name('shipments.add-carton');
+        Route::post('shipments/{shipment}/dispatch', [TrcShipmentController::class, 'dispatch'])->name('shipments.dispatch');
+        Route::post('plan-lines/{plan_line}/short-close', [TrcShipmentController::class, 'shortClose'])->name('plan-lines.short-close');
+        Route::resource('shipments', TrcShipmentController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->names('shipments');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

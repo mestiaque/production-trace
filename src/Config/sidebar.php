@@ -69,6 +69,17 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'FG Store & Dispatch',
+                    'icon'       => 'fa-solid fa-warehouse',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'FG Receipts', 'icon' => 'fa-solid fa-dolly', 'icon_color' => 'text-purple', 'permission' => 'trc_fg_receipt', 'route' => "$base/fg-receipts"],
+                        ['title' => 'FG Stock Report', 'icon' => 'fa-solid fa-boxes-stacked', 'icon_color' => 'text-purple', 'permission' => 'trc_fg_stock', 'route' => "$base/fg-stock"],
+                        ['title' => 'Shipments', 'icon' => 'fa-solid fa-ship', 'icon_color' => 'text-purple', 'permission' => 'trc_shipment', 'route' => "$base/shipments"],
+                    ],
+                ],
+                [
                     'title'      => 'Sewing',
                     'icon'       => 'fa-solid fa-shirt',
                     'icon_color' => 'text-purple',

@@ -15,17 +15,17 @@ class TrcPlanLine extends Model
 
     protected $fillable = [
         'plan_style_id', 'sl_no', 'po_number', 'color_id', 'fabric_id', 'fabric_code',
-        'sample_rcv_status', 'trim_card_rcv_status', 'total_order_qty',
+        'sample_rcv_status', 'trim_card_rcv_status', 'total_order_qty', 'shipped_qty',
         'sample_send_date', 'pp_meeting_date', 'plan_cut_date', 'plan_cut_close_date',
         'sewing_start_date', 'sewing_close_date', 'finishing_start_date', 'finishing_close_date',
-        'fri_date', 'shipment_date', 'remarks', 'status',
+        'fri_date', 'shipment_date', 'remarks', 'status', 'closed_at', 'closed_reason',
     ];
 
     protected $casts = [
         'sample_send_date' => 'date', 'pp_meeting_date' => 'date', 'plan_cut_date' => 'date',
         'plan_cut_close_date' => 'date', 'sewing_start_date' => 'date', 'sewing_close_date' => 'date',
         'finishing_start_date' => 'date', 'finishing_close_date' => 'date', 'fri_date' => 'date',
-        'shipment_date' => 'date',
+        'shipment_date' => 'date', 'closed_at' => 'datetime',
     ];
 
     public function planStyle(): BelongsTo

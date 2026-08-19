@@ -52,6 +52,13 @@ return [
             // 'approve' gates reopening a closed carton — see CartonService::reopenCarton().
             'permissions' => ['list' => 'List', 'add' => 'Scan/Close', 'view' => 'View', 'approve' => 'Reopen Carton', 'all' => 'All'],
         ],
+        'trc_fg_receipt' => ['label' => 'FG Receipt', 'permissions' => ['list' => 'List', 'add' => 'Scan', 'view' => 'View', 'all' => 'All']],
+        'trc_fg_stock' => ['label' => 'FG Stock Report', 'permissions' => ['view' => 'View', 'all' => 'All']],
+        'trc_shipment' => [
+            'label' => 'Shipment / Dispatch',
+            // 'approve' gates manual short-close — see ShipmentService::shortClose().
+            'permissions' => ['list' => 'List', 'add' => 'Create/Dispatch', 'view' => 'View', 'approve' => 'Short-Close Order', 'all' => 'All'],
+        ],
         'trc_fabric_receipt' => ['label' => 'Fabric Receipt & Rolls', 'permissions' => $crud],
         'trc_fabric_inspection' => ['label' => 'Fabric QC (4-Point)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_fabric_issue' => ['label' => 'Fabric Issue to Cutting', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
