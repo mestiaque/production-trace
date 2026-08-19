@@ -29,11 +29,15 @@ class SewingInputService
         return DB::transaction(function () use ($bundle, $line, $operator, $user) {
             $bundle = TrcBundle::whereKey($bundle->id)->lockForUpdate()->firstOrFail();
 
-            $this->gate->assertReadyForSewing($bundle);
-
+            // Checked before the completeness gate: once a bundle is
+            // consumed its status is no longer "complete", so the gate
+            // would otherwise report a misleading "INCOMPLETE" on re-scan
+            // instead of the actual reason (already input).
             if (TrcSewingInput::where('bundle_id', $bundle->id)->exists()) {
                 throw new \RuntimeException("Bundle {$bundle->bundle_no} has already been input to sewing.");
             }
+
+            $this->gate->assertReadyForSewing($bundle);
 
             $this->assignments->autoAssign($operator, $line, now()->toDateString());
 
