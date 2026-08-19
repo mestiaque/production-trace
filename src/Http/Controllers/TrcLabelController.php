@@ -5,6 +5,8 @@ namespace ME\ProductionTrace\Http\Controllers;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use ME\ProductionTrace\Models\TrcBundle;
+use ME\ProductionTrace\Models\TrcCutting;
 use ME\ProductionTrace\Models\TrcFabricRoll;
 use ME\ProductionTrace\Models\TrcGarmentUnit;
 use ME\ProductionTrace\Models\TrcOperator;
@@ -13,13 +15,14 @@ use ME\ProductionTrace\Services\BarcodeService;
 use Picqer\Barcode\BarcodeGeneratorPNG;
 
 /**
- * DomPDF label rendering for every entity that has real data (garment piece
- * and fabric roll from P2/P4, operator card from P1) — bundle/carton labels
- * arrive with P5/P13, reusing this same barcode/PDF plumbing.
+ * DomPDF label rendering for every entity that has real data (garment piece,
+ * fabric roll, bundle from P2/P4/P5, operator card from P1) — carton labels
+ * arrive with P13, reusing this same barcode/PDF plumbing.
  */
 class TrcLabelController extends Controller
 {
     private const MAX_GARMENT_LABELS = 500;
+    private const MAX_BUNDLE_LABELS = 500;
 
     public function fabricRoll(TrcFabricRoll $roll, BarcodeService $barcodes): Response
     {
@@ -42,6 +45,59 @@ class TrcLabelController extends Controller
         ])->setPaper([0, 0, 283.5, 141.7]); // 100x50mm in points
 
         return $pdf->stream("fabric-roll-{$roll->roll_no}.pdf");
+    }
+
+    public function bundle(TrcBundle $bundle, BarcodeService $barcodes): Response
+    {
+        $this->authorize('trc_cutting.view');
+
+        $bundle->load(['part', 'size', 'color', 'cutting', 'planLine']);
+
+        $barcode = $barcodes->resolve($bundle->code);
+        if (! $barcode) {
+            abort(404, 'This bundle has no active barcode.');
+        }
+
+        $barcodes->reprint($barcode, auth()->user(), 1, 'Bundle label print');
+
+        $png = base64_encode((new BarcodeGeneratorPNG())->getBarcode($bundle->code, BarcodeGeneratorPNG::TYPE_CODE_128, 2, 40));
+
+        $pdf = Pdf::loadView('production-trace::admin.labels.bundle', [
+            'bundle' => $bundle,
+            'barcodePng' => $png,
+        ])->setPaper([0, 0, 141.7, 70.9]); // 50x25mm in points
+
+        return $pdf->stream("bundle-{$bundle->bundle_no}.pdf");
+    }
+
+    public function cuttingBundleLabels(TrcCutting $cutting, BarcodeService $barcodes): Response
+    {
+        $this->authorize('trc_cutting.view');
+
+        $bundles = $cutting->bundles()->with(['part', 'size', 'color', 'planLine'])->orderBy('id')->limit(self::MAX_BUNDLE_LABELS)->get();
+
+        $generator = new BarcodeGeneratorPNG();
+        $labels = $bundles->map(function ($bundle) use ($generator, $barcodes) {
+            if ($barcode = $barcodes->resolve($bundle->code)) {
+                $barcodes->reprint($barcode, auth()->user(), 1, 'Bundle label sheet print');
+            }
+
+            return [
+                'code' => $bundle->code,
+                'part' => $bundle->part->name ?? '-',
+                'size' => $bundle->size->name ?? '-',
+                'color' => $bundle->color->name ?? '-',
+                'qty' => $bundle->bundle_qty,
+                'png' => base64_encode($generator->getBarcode($bundle->code, BarcodeGeneratorPNG::TYPE_CODE_128, 2, 40)),
+            ];
+        });
+
+        $pdf = Pdf::loadView('production-trace::admin.labels.bundle-sheet', [
+            'cutting' => $cutting,
+            'labels' => $labels,
+        ])->setPaper('a4');
+
+        return $pdf->stream("bundle-labels-{$cutting->cut_no}.pdf");
     }
 
     public function operatorCard(TrcOperator $operator, BarcodeService $barcodes): Response

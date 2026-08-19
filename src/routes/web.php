@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use ME\ProductionTrace\Http\Controllers\TrcBundleController;
+use ME\ProductionTrace\Http\Controllers\TrcCuttingController;
 use ME\ProductionTrace\Http\Controllers\TrcDefectTypeController;
 use ME\ProductionTrace\Http\Controllers\TrcDepartmentController;
 use ME\ProductionTrace\Http\Controllers\TrcFabricController;
@@ -55,6 +57,15 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
             ->only(['index', 'create', 'store', 'show'])
             ->parameters(['fabric-issues' => 'issue'])
             ->names('fabric-issues');
+
+        // Phase 5 — Cutting, Part Labels & Bundling (see work/prompt2.md §16, P5).
+        Route::get('bundles/{bundle}/label', [TrcLabelController::class, 'bundle'])->name('bundles.label');
+        Route::get('bundles', [TrcBundleController::class, 'index'])->name('bundles.index');
+        Route::get('cuttings/{cutting}/bundle-labels', [TrcLabelController::class, 'cuttingBundleLabels'])->name('cuttings.bundle-labels');
+        Route::post('cuttings/{cutting}/generate-bundles', [TrcCuttingController::class, 'generateBundles'])->name('cuttings.generate-bundles');
+        Route::resource('cuttings', TrcCuttingController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->names('cuttings');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

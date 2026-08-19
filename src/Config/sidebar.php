@@ -28,6 +28,16 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'Cutting',
+                    'icon'       => 'fa-solid fa-scissors',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Cuttings', 'icon' => 'fa-solid fa-scissors', 'icon_color' => 'text-purple', 'permission' => 'trc_cutting', 'route' => "$base/cuttings"],
+                        ['title' => 'Bundles', 'icon' => 'fa-solid fa-box-archive', 'icon_color' => 'text-purple', 'permission' => 'trc_cutting', 'route' => "$base/bundles"],
+                    ],
+                ],
+                [
                     'title'      => 'Masters',
                     'icon'       => 'fa-solid fa-database',
                     'icon_color' => 'text-purple',
