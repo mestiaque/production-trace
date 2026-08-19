@@ -70,7 +70,7 @@ class TrcLabelController extends Controller
                 'style' => $unit->planLineSize->planLine->planStyle->style_name ?? '-',
                 'color' => $unit->planLineSize->planLine->color->name ?? '-',
                 'size' => $unit->planLineSize->size->name ?? '-',
-                'png' => base64_encode($generator->getBarcode($unit->code, BarcodeGeneratorPNG::TYPE_CODE_128, 1.4, 40)),
+                'png' => base64_encode($generator->getBarcode($unit->code, BarcodeGeneratorPNG::TYPE_CODE_128, 2, 40)),
             ];
         });
 
