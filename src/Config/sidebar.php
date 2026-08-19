@@ -64,6 +64,15 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'Washing & Garment Print',
+                    'icon'       => 'fa-solid fa-soap',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Process Jobs', 'icon' => 'fa-solid fa-soap', 'icon_color' => 'text-purple', 'permission' => 'trc_garment_process', 'route' => "$base/garment-process-jobs"],
+                    ],
+                ],
+                [
                     'title'      => 'Masters',
                     'icon'       => 'fa-solid fa-database',
                     'icon_color' => 'text-purple',

@@ -5,6 +5,7 @@ namespace ME\ProductionTrace\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TrcGarmentUnit extends Model
@@ -37,6 +38,11 @@ class TrcGarmentUnit extends Model
     public function operator(): BelongsTo
     {
         return $this->belongsTo(TrcOperator::class, 'operator_id');
+    }
+
+    public function processJobItems(): HasMany
+    {
+        return $this->hasMany(TrcGarmentProcessJobItem::class, 'garment_unit_id');
     }
 
     public function scopeActive(Builder $query): Builder

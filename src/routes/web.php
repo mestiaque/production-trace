@@ -26,6 +26,7 @@ use ME\ProductionTrace\Http\Controllers\TrcSewingBoardController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingInputController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingOutputController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingQcController;
+use ME\ProductionTrace\Http\Controllers\TrcGarmentProcessJobController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -111,6 +112,16 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::post('sewing-qc/inline', [TrcSewingQcController::class, 'inlineStore'])->name('sewing-qc.inline.store');
         Route::get('sewing-qc/report', [TrcSewingQcController::class, 'report'])->name('sewing-qc.report');
         Route::get('rework-logs', [TrcSewingQcController::class, 'reworkLogs'])->name('rework-logs.index');
+
+        // Phase 10 — Washing & Garment Print (see work/prompt2.md §16, P10, Module 08).
+        Route::post('garment-process-jobs/{job}/add-garment', [TrcGarmentProcessJobController::class, 'addGarment'])->name('garment-process-jobs.add-garment');
+        Route::post('garment-process-jobs/{job}/close', [TrcGarmentProcessJobController::class, 'close'])->name('garment-process-jobs.close');
+        Route::post('garment-process-job-items/{item}/receive', [TrcGarmentProcessJobController::class, 'receive'])->name('garment-process-job-items.receive');
+        Route::post('garment-process-jobs/qc', [TrcGarmentProcessJobController::class, 'qc'])->name('garment-process-jobs.qc');
+        Route::resource('garment-process-jobs', TrcGarmentProcessJobController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['garment-process-jobs' => 'job'])
+            ->names('garment-process-jobs');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"
