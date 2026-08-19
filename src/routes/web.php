@@ -22,6 +22,9 @@ use ME\ProductionTrace\Http\Controllers\TrcProductionPlanImportController;
 use ME\ProductionTrace\Http\Controllers\TrcBundleQcController;
 use ME\ProductionTrace\Http\Controllers\TrcPartProcessJobController;
 use ME\ProductionTrace\Http\Controllers\TrcReplacementCuttingController;
+use ME\ProductionTrace\Http\Controllers\TrcSewingBoardController;
+use ME\ProductionTrace\Http\Controllers\TrcSewingInputController;
+use ME\ProductionTrace\Http\Controllers\TrcSewingOutputController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -91,6 +94,14 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
             ->only(['index', 'create', 'store', 'show'])
             ->parameters(['part-process-jobs' => 'job'])
             ->names('part-process-jobs');
+
+        // Phase 8 — Sewing / Assembly (see work/prompt2.md §16, P8, Module 06).
+        Route::get('sewing-inputs', [TrcSewingInputController::class, 'index'])->name('sewing-inputs.index');
+        Route::post('sewing-inputs', [TrcSewingInputController::class, 'store'])->name('sewing-inputs.store');
+        Route::get('sewing-outputs', [TrcSewingOutputController::class, 'index'])->name('sewing-outputs.index');
+        Route::post('sewing-outputs', [TrcSewingOutputController::class, 'store'])->name('sewing-outputs.store');
+        Route::get('sewing-board', [TrcSewingBoardController::class, 'index'])->name('sewing-board.index');
+        Route::post('sewing-board/target', [TrcSewingBoardController::class, 'setTarget'])->name('sewing-board.set-target');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

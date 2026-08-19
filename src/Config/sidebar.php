@@ -49,6 +49,17 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'Sewing',
+                    'icon'       => 'fa-solid fa-shirt',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Bundle Input Scan', 'icon' => 'fa-solid fa-arrow-right-to-bracket', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_input', 'route' => "$base/sewing-inputs"],
+                        ['title' => 'Piece Output Scan', 'icon' => 'fa-solid fa-arrow-right-from-bracket', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_output', 'route' => "$base/sewing-outputs"],
+                        ['title' => 'Target vs Output Board', 'icon' => 'fa-solid fa-chart-column', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_board', 'route' => "$base/sewing-board"],
+                    ],
+                ],
+                [
                     'title'      => 'Masters',
                     'icon'       => 'fa-solid fa-database',
                     'icon_color' => 'text-purple',

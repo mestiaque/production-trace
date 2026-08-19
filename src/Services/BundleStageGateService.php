@@ -51,4 +51,31 @@ class BundleStageGateService
             throw new \RuntimeException("Bundle {$bundle->bundle_no} is already open in an unclosed {$processType} job.");
         }
     }
+
+    /**
+     * work/prompt2.md §6 Module 06: a bundle can only be input to sewing
+     * once every part process it's flagged for has been received in full
+     * AND QC'd in full — a job item stuck mid-receive or mid-QC (or one
+     * whose QC reject reopened the bundle to incomplete, already caught by
+     * assertIssuable() above) blocks it.
+     */
+    public function assertReadyForSewing(TrcBundle $bundle): void
+    {
+        $this->assertIssuable($bundle);
+
+        foreach (['embroidery', 'print'] as $processType) {
+            if (! $bundle->requiresProcess($processType)) {
+                continue;
+            }
+
+            $item = $bundle->processJobItems()
+                ->whereHas('job', fn ($q) => $q->where('process_type', $processType))
+                ->latest('id')
+                ->first();
+
+            if (! $item || $item->receivedBalance() > 0 || $item->qcBalance() > 0) {
+                throw new \RuntimeException("Bundle {$bundle->bundle_no} still has an unfinished {$processType} process — it cannot go to sewing yet.");
+            }
+        }
+    }
 }
