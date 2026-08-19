@@ -10,6 +10,8 @@ use ME\ProductionTrace\Http\Controllers\TrcMachineController;
 use ME\ProductionTrace\Http\Controllers\TrcOperatorController;
 use ME\ProductionTrace\Http\Controllers\TrcPartController;
 use ME\ProductionTrace\Http\Controllers\TrcProductController;
+use ME\ProductionTrace\Http\Controllers\TrcProductionPlanController;
+use ME\ProductionTrace\Http\Controllers\TrcProductionPlanImportController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
 use ME\ProductionTrace\Http\Controllers\TrcStylePartController;
@@ -24,6 +26,19 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
     ->prefix($route['prefix'] ?? 'admin/production-trace')
     ->name($route['as'] ?? 'tracing.')
     ->group(function () {
+        // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
+        // routes are registered before the {plan} resource so "import"
+        // never gets captured by the {plan} wildcard binding.
+        Route::get('production-plans/import', [TrcProductionPlanImportController::class, 'create'])->name('production-plans.import.create');
+        Route::post('production-plans/import/preview', [TrcProductionPlanImportController::class, 'preview'])->name('production-plans.import.preview');
+        Route::post('production-plans/import/commit', [TrcProductionPlanImportController::class, 'commit'])->name('production-plans.import.commit');
+        Route::get('production-plans/{plan}/labels', [TrcProductionPlanController::class, 'labels'])->name('production-plans.labels');
+        Route::post('production-plans/{plan}/confirm', [TrcProductionPlanController::class, 'confirm'])->name('production-plans.confirm');
+        Route::resource('production-plans', TrcProductionPlanController::class)
+            ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy'])
+            ->parameters(['production-plans' => 'plan'])
+            ->names('production-plans');
+
         // Phase 1 — master data only (see work/prompt2.md §16, P1).
         Route::resource('seasons', TrcSeasonController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('products', TrcProductController::class)->only(['index', 'store', 'update', 'destroy']);

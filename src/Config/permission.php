@@ -5,14 +5,22 @@
 // Roles Setup checkbox UI — permission strings used elsewhere are always
 // "<module_key>.<action_key>", e.g. 'trc_part.list', 'trc_line.add'.
 //
-// Phase 1 only: master data modules. Transactional/scan modules (Production
-// Plan, fabric, cutting, bundles, sewing, QC, buyer approval, packing, FG,
-// dispatch, scan, reports) are added in later phases per work/prompt2.md §16.
+// Phase 2 adds Production Plan (trc_production_plan, trc_production_plan_import).
+// Remaining transactional/scan modules (fabric, cutting, bundles, sewing, QC,
+// buyer approval, packing, FG, dispatch, scan, reports) are added in later
+// phases per work/prompt2.md §16.
 
 $crud = ['list' => 'List', 'add' => 'Create', 'edit' => 'Edit', 'view' => 'View', 'delete' => 'Delete', 'all' => 'All'];
 
 return [
     'PRODUCTION_TRACE' => [
+        'trc_production_plan' => [
+            'label' => 'Production Plan',
+            // 'approve' gates Confirm (garment-unit generation) and any
+            // qty-decrease-driven removal — see PlanConfirmService.
+            'permissions' => $crud + ['approve' => 'Approve/Confirm'],
+        ],
+        'trc_production_plan_import' => ['label' => 'Production Plan Import', 'permissions' => ['add' => 'Create', 'all' => 'All']],
         'trc_season' => ['label' => 'Seasons', 'permissions' => $crud],
         'trc_product' => ['label' => 'Products', 'permissions' => $crud],
         'trc_size_group' => ['label' => 'Size Groups', 'permissions' => $crud],

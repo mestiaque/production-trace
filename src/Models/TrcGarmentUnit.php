@@ -1,0 +1,51 @@
+<?php
+
+namespace ME\ProductionTrace\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class TrcGarmentUnit extends Model
+{
+    use SoftDeletes;
+
+    protected $table = 'trc_garment_units';
+
+    protected $fillable = [
+        'plan_line_size_id', 'code', 'serial', 'current_stage', 'status',
+        'line_id', 'operator_id', 'bundle_id', 'carton_id',
+        'sewn_at', 'qc_at', 'finished_at', 'approved_at', 'packed_at', 'shipped_at',
+    ];
+
+    protected $casts = [
+        'sewn_at' => 'datetime', 'qc_at' => 'datetime', 'finished_at' => 'datetime',
+        'approved_at' => 'datetime', 'packed_at' => 'datetime', 'shipped_at' => 'datetime',
+    ];
+
+    public function planLineSize(): BelongsTo
+    {
+        return $this->belongsTo(TrcPlanLineSize::class, 'plan_line_size_id');
+    }
+
+    public function line(): BelongsTo
+    {
+        return $this->belongsTo(TrcLine::class, 'line_id');
+    }
+
+    public function operator(): BelongsTo
+    {
+        return $this->belongsTo(TrcOperator::class, 'operator_id');
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('status', 'active');
+    }
+
+    public function scopeAtStage(Builder $query, string $stage): Builder
+    {
+        return $query->where('current_stage', $stage);
+    }
+}

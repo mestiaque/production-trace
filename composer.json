@@ -20,7 +20,8 @@
         }
     },
     "require": {
-        "mestiaque/merchandising": "dev-main"
+        "mestiaque/merchandising": "dev-main",
+        "maatwebsite/excel": "^3.1"
     },
     "extra": {
         "laravel": {
