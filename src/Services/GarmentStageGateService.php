@@ -53,4 +53,29 @@ class GarmentStageGateService
             throw new \RuntimeException("Piece {$garment->code} has not passed Sewing QC yet (current stage: {$garment->current_stage}) — it cannot be issued to {$processType}.");
         }
     }
+
+    /**
+     * work/prompt2.md §6 Module 09 — a piece may enter Finishing once it's
+     * passed sewing QC (and, if it went through the conditional Wash/
+     * Garment Print of P10, passed that QC too). Wash/print being
+     * conditional means any of the three "*_qc" stages is a valid
+     * entry point — there's no single required prior stage.
+     */
+    public function assertReadyForFinishing(TrcGarmentUnit $garment): void
+    {
+        $this->assertNotInRework($garment);
+
+        if ($garment->status === 'rejected') {
+            throw new \RuntimeException("Piece {$garment->code} is rejected and cannot enter Finishing.");
+        }
+
+        $openRecord = $garment->finishingRecords()->where('result', 'pending')->exists();
+        if ($openRecord) {
+            throw new \RuntimeException("Piece {$garment->code} already has an open Finishing attempt.");
+        }
+
+        if (! in_array($garment->current_stage, ['sewing_qc', 'washing_qc', 'printing_qc'], true)) {
+            throw new \RuntimeException("Piece {$garment->code} is not ready for Finishing (current stage: {$garment->current_stage}).");
+        }
+    }
 }

@@ -36,6 +36,14 @@ return [
             'label' => 'Washing & Garment Print Jobs',
             'permissions' => ['list' => 'List', 'add' => 'Create/Issue', 'view' => 'View', 'receive' => 'Receive', 'qc' => 'QC', 'edit' => 'Close Job', 'all' => 'All'],
         ],
+        'trc_finishing' => [
+            'label' => 'Finishing',
+            // 'clear_metal' gates clearing a metal-detection block — a
+            // deliberately separate, higher-trust permission per
+            // work/prompt2.md §6 Module 09's "authorised user" requirement.
+            'permissions' => ['add' => 'Scan/Checklist', 'clear_metal' => 'Clear Metal Block', 'all' => 'All'],
+        ],
+        'trc_internal_final_qc' => ['label' => 'Internal Final QC (AQL)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_fabric_receipt' => ['label' => 'Fabric Receipt & Rolls', 'permissions' => $crud],
         'trc_fabric_inspection' => ['label' => 'Fabric QC (4-Point)', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],
         'trc_fabric_issue' => ['label' => 'Fabric Issue to Cutting', 'permissions' => ['list' => 'List', 'add' => 'Create', 'view' => 'View', 'all' => 'All']],

@@ -45,6 +45,11 @@ class TrcGarmentUnit extends Model
         return $this->hasMany(TrcGarmentProcessJobItem::class, 'garment_unit_id');
     }
 
+    public function finishingRecords(): HasMany
+    {
+        return $this->hasMany(TrcFinishingRecord::class, 'garment_unit_id');
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'active');

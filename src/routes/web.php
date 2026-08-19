@@ -27,6 +27,8 @@ use ME\ProductionTrace\Http\Controllers\TrcSewingInputController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingOutputController;
 use ME\ProductionTrace\Http\Controllers\TrcSewingQcController;
 use ME\ProductionTrace\Http\Controllers\TrcGarmentProcessJobController;
+use ME\ProductionTrace\Http\Controllers\TrcFinishingController;
+use ME\ProductionTrace\Http\Controllers\TrcInternalFinalQcController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -122,6 +124,21 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
             ->only(['index', 'create', 'store', 'show'])
             ->parameters(['garment-process-jobs' => 'job'])
             ->names('garment-process-jobs');
+
+        // Phase 11 — Finishing + Internal Final QC / AQL (see work/prompt2.md
+        // §16, P11, Modules 09 + 10).
+        Route::get('finishing', [TrcFinishingController::class, 'index'])->name('finishing.index');
+        Route::post('finishing/scan-in', [TrcFinishingController::class, 'scanIn'])->name('finishing.scan-in');
+        Route::get('finishing/records/{record}', [TrcFinishingController::class, 'show'])->name('finishing.records.show');
+        Route::post('finishing/records/{record}/checklist', [TrcFinishingController::class, 'updateChecklist'])->name('finishing.records.checklist');
+        Route::post('finishing/records/{record}/clear-metal', [TrcFinishingController::class, 'clearMetalBlock'])->name('finishing.records.clear-metal');
+        Route::post('finishing/records/{record}/output', [TrcFinishingController::class, 'scanOut'])->name('finishing.records.output');
+
+        Route::get('internal-final-qc/aql-lookup', [TrcInternalFinalQcController::class, 'lookupAql'])->name('internal-final-qc.aql-lookup');
+        Route::resource('internal-final-qc', TrcInternalFinalQcController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['internal-final-qc' => 'inspection'])
+            ->names('internal-final-qc');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

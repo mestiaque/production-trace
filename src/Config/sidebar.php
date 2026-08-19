@@ -49,6 +49,16 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'Finishing & Final QC',
+                    'icon'       => 'fa-solid fa-check-double',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Finishing Scan', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_finishing', 'route' => "$base/finishing"],
+                        ['title' => 'Internal Final QC (AQL)', 'icon' => 'fa-solid fa-clipboard-check', 'icon_color' => 'text-purple', 'permission' => 'trc_internal_final_qc', 'route' => "$base/internal-final-qc"],
+                    ],
+                ],
+                [
                     'title'      => 'Sewing',
                     'icon'       => 'fa-solid fa-shirt',
                     'icon_color' => 'text-purple',
