@@ -2,30 +2,24 @@
 
 namespace ME\ProductionTrace\Services;
 
-use Illuminate\Support\Facades\DB;
-use ME\ProductionTrace\Models\TrcProductionPlan;
-
 /**
  * Generates plan_no in the PP-{YY}-{seq5} format from work/prompt2.md §4.2
- * (e.g. PP-26-00014), sequence reset per calendar year, locked to avoid
- * collisions under concurrent creates.
+ * (e.g. PP-26-00014). Delegates the locked increment to CodeSequenceService
+ * (P3's shared code_sequences generator) — this class just owns the prefix
+ * format, matching how every other document number (FR-, CUT-, BDL-, CTN-)
+ * will be composed in later phases.
  */
 class PlanNumberService
 {
+    public function __construct(private readonly CodeSequenceService $sequences)
+    {
+    }
+
     public function next(): string
     {
-        return DB::transaction(function () {
-            $year = now()->format('y');
-            $prefix = "PP-{$year}-";
+        $year = now()->format('y');
+        $seq = $this->sequences->next('production_plan', 5, true);
 
-            $last = TrcProductionPlan::withTrashed()
-                ->where('plan_no', 'like', "{$prefix}%")
-                ->lockForUpdate()
-                ->max(DB::raw("CAST(SUBSTRING_INDEX(plan_no, '-', -1) AS UNSIGNED)"));
-
-            $next = str_pad((string) ((int) $last + 1), 5, '0', STR_PAD_LEFT);
-
-            return "{$prefix}{$next}";
-        });
+        return "PP-{$year}-{$seq}";
     }
 }

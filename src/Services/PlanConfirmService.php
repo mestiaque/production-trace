@@ -15,12 +15,18 @@ use ME\ProductionTrace\Models\TrcProductionPlan;
  * production blocks the reduction with an exception the controller turns
  * into a validation error naming the offending style/PO/size.
  *
- * P2-scoped code format (see plan doc): G{planSeq:3}{styleSeq:3}{colorCode:2}
- * {sizeCode:2}{serial:6}. The full barcodes/code_sequences engine is P3.
+ * Code format: G{planSeq:3}{styleSeq:3}{colorCode:2}{sizeCode:2}{serial:6}.
+ * Every generated unit also gets a matching trc_barcodes row (P3's universal
+ * resolver) issued in the same transaction, so a newly confirmed plan's
+ * pieces are scannable immediately.
  */
 class PlanConfirmService
 {
     private const CHUNK_SIZE = 2000;
+
+    public function __construct(private readonly BarcodeService $barcodes)
+    {
+    }
 
     public function confirm(TrcProductionPlan $plan): void
     {
@@ -75,6 +81,21 @@ class PlanConfirmService
                     ];
                 }
                 DB::table('trc_garment_units')->insert($rows);
+
+                // Bulk insert can't return the new auto-increment ids, so
+                // re-select this chunk by (plan_line_size_id, serial range)
+                // — that pair is unique per row we just inserted — to issue
+                // matching trc_barcodes rows.
+                $inserted = TrcGarmentUnit::where('plan_line_size_id', $pls->id)
+                    ->whereBetween('serial', [$maxSerial + $start, $maxSerial + $end])
+                    ->get(['id', 'code']);
+
+                $this->barcodes->issueBulk($inserted->map(fn ($unit) => [
+                    'code' => $unit->code,
+                    'type' => 'garment',
+                    'barcodeable_type' => TrcGarmentUnit::class,
+                    'barcodeable_id' => $unit->id,
+                ])->all());
             }
         } elseif ($target < $existingCount) {
             $excess = $existingCount - $target;
@@ -89,6 +110,7 @@ class PlanConfirmService
                 throw new \RuntimeException("PO {$poNumber} / Size {$sizeName}: cannot reduce quantity — some pieces have already moved past creation.");
             }
 
+            DB::table('trc_barcodes')->where('type', 'garment')->whereIn('barcodeable_id', $removable)->delete();
             TrcGarmentUnit::whereIn('id', $removable)->delete();
         }
     }

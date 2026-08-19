@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use ME\ProductionTrace\Http\Controllers\TrcDefectTypeController;
 use ME\ProductionTrace\Http\Controllers\TrcDepartmentController;
 use ME\ProductionTrace\Http\Controllers\TrcFabricController;
+use ME\ProductionTrace\Http\Controllers\TrcLabelController;
 use ME\ProductionTrace\Http\Controllers\TrcLineController;
 use ME\ProductionTrace\Http\Controllers\TrcLocationController;
 use ME\ProductionTrace\Http\Controllers\TrcMachineController;
@@ -12,6 +13,7 @@ use ME\ProductionTrace\Http\Controllers\TrcPartController;
 use ME\ProductionTrace\Http\Controllers\TrcProductController;
 use ME\ProductionTrace\Http\Controllers\TrcProductionPlanController;
 use ME\ProductionTrace\Http\Controllers\TrcProductionPlanImportController;
+use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
 use ME\ProductionTrace\Http\Controllers\TrcStylePartController;
@@ -26,6 +28,13 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
     ->prefix($route['prefix'] ?? 'admin/production-trace')
     ->name($route['as'] ?? 'tracing.')
     ->group(function () {
+        // Phase 3 — barcode engine / universal scan (see work/prompt2.md §16, P3).
+        Route::get('scan', [TrcScanController::class, 'index'])->name('scan.index');
+        Route::post('scan', [TrcScanController::class, 'resolve'])->name('scan.resolve');
+        Route::post('scan/{barcode}/reprint', [TrcScanController::class, 'reprint'])->name('scan.reprint');
+        Route::get('operators/{operator}/card', [TrcLabelController::class, 'operatorCard'])->name('operators.card');
+        Route::get('production-plans/{plan}/labels/pdf', [TrcLabelController::class, 'garmentLabels'])->name('production-plans.labels.pdf');
+
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"
         // never gets captured by the {plan} wildcard binding.

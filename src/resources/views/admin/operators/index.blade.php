@@ -58,6 +58,11 @@
                                     </span>
                                 </td>
                                 <td class="text-end">
+                                    @can('trc_operator.view')
+                                        <a href="{{ route('tracing.operators.card', $operator) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Print Card">
+                                            <i class="fa-solid fa-id-card"></i>
+                                        </a>
+                                    @endcan
                                     @can('trc_operator.edit')
                                         <button type="button" class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#editOperatorModal{{ $operator->id }}">
                                             <i class="fa-solid fa-pen"></i>

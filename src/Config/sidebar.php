@@ -12,6 +12,7 @@ return [
             'permission' => '',
             'order'      => 12,
             'children'   => [
+                ['title' => 'Scan', 'icon' => 'fa-solid fa-barcode', 'icon_color' => 'text-purple', 'permission' => 'trc_barcode', 'route' => "$base/scan"],
                 ['title' => 'Production Plan', 'icon' => 'fa-solid fa-clipboard-list', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan', 'route' => "$base/production-plans"],
                 ['title' => 'Import Plan', 'icon' => 'fa-solid fa-file-import', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan_import', 'route' => "$base/production-plans/import"],
                 [

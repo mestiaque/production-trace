@@ -5,15 +5,16 @@
 // Roles Setup checkbox UI — permission strings used elsewhere are always
 // "<module_key>.<action_key>", e.g. 'trc_part.list', 'trc_line.add'.
 //
-// Phase 2 adds Production Plan (trc_production_plan, trc_production_plan_import).
-// Remaining transactional/scan modules (fabric, cutting, bundles, sewing, QC,
-// buyer approval, packing, FG, dispatch, scan, reports) are added in later
-// phases per work/prompt2.md §16.
+// Phase 2 added Production Plan (trc_production_plan, trc_production_plan_import).
+// Phase 3 adds the barcode/scan engine (trc_barcode). Remaining transactional
+// modules (fabric, cutting, bundles, sewing, QC, buyer approval, packing, FG,
+// dispatch, reports) are added in later phases per work/prompt2.md §16.
 
 $crud = ['list' => 'List', 'add' => 'Create', 'edit' => 'Edit', 'view' => 'View', 'delete' => 'Delete', 'all' => 'All'];
 
 return [
     'PRODUCTION_TRACE' => [
+        'trc_barcode' => ['label' => 'Scan / Barcode', 'permissions' => ['view' => 'View (Scan)', 'reprint' => 'Reprint']],
         'trc_production_plan' => [
             'label' => 'Production Plan',
             // 'approve' gates Confirm (garment-unit generation) and any

@@ -14,7 +14,10 @@
             <h5 class="mb-0">Plan — {{ $plan->plan_no }}</h5>
             <div>
                 @can('trc_production_plan.view')
-                    <a href="{{ route('tracing.production-plans.labels', $plan) }}" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-tags"></i> Piece Labels</a>
+                    <a href="{{ route('tracing.production-plans.labels', $plan) }}" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-list"></i> Piece List</a>
+                    @if($plan->generatedGarmentUnitsCount() > 0)
+                        <a href="{{ route('tracing.production-plans.labels.pdf', $plan) }}" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-tags"></i> Print Labels (PDF)</a>
+                    @endif
                 @endcan
                 @can('trc_production_plan.edit')
                     @if($plan->status === 'draft')
