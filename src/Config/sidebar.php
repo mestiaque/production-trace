@@ -16,6 +16,18 @@ return [
                 ['title' => 'Production Plan', 'icon' => 'fa-solid fa-clipboard-list', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan', 'route' => "$base/production-plans"],
                 ['title' => 'Import Plan', 'icon' => 'fa-solid fa-file-import', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan_import', 'route' => "$base/production-plans/import"],
                 [
+                    'title'      => 'Fabric',
+                    'icon'       => 'fa-solid fa-scroll',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Fabric Receipts', 'icon' => 'fa-solid fa-truck-ramp-box', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric_receipt', 'route' => "$base/fabric-receipts"],
+                        ['title' => 'Fabric Rolls', 'icon' => 'fa-solid fa-toilet-paper', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric_receipt', 'route' => "$base/fabric-rolls"],
+                        ['title' => 'Fabric QC (4-Point)', 'icon' => 'fa-solid fa-magnifying-glass', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric_inspection', 'route' => "$base/fabric-inspections"],
+                        ['title' => 'Issue to Cutting', 'icon' => 'fa-solid fa-arrow-right-from-bracket', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric_issue', 'route' => "$base/fabric-issues"],
+                    ],
+                ],
+                [
                     'title'      => 'Masters',
                     'icon'       => 'fa-solid fa-database',
                     'icon_color' => 'text-purple',

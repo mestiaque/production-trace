@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 use ME\ProductionTrace\Http\Controllers\TrcDefectTypeController;
 use ME\ProductionTrace\Http\Controllers\TrcDepartmentController;
 use ME\ProductionTrace\Http\Controllers\TrcFabricController;
+use ME\ProductionTrace\Http\Controllers\TrcFabricIssueController;
+use ME\ProductionTrace\Http\Controllers\TrcFabricInspectionController;
+use ME\ProductionTrace\Http\Controllers\TrcFabricReceiptController;
+use ME\ProductionTrace\Http\Controllers\TrcFabricRollController;
 use ME\ProductionTrace\Http\Controllers\TrcLabelController;
 use ME\ProductionTrace\Http\Controllers\TrcLineController;
 use ME\ProductionTrace\Http\Controllers\TrcLocationController;
@@ -34,6 +38,23 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::post('scan/{barcode}/reprint', [TrcScanController::class, 'reprint'])->name('scan.reprint');
         Route::get('operators/{operator}/card', [TrcLabelController::class, 'operatorCard'])->name('operators.card');
         Route::get('production-plans/{plan}/labels/pdf', [TrcLabelController::class, 'garmentLabels'])->name('production-plans.labels.pdf');
+
+        // Phase 4 — Fabric Receive, 4-Point QC, Roll Label, Issue to Cutting
+        // (see work/prompt2.md §16, P4).
+        Route::get('fabric-rolls/{roll}/label', [TrcLabelController::class, 'fabricRoll'])->name('fabric-rolls.label');
+        Route::get('fabric-rolls', [TrcFabricRollController::class, 'index'])->name('fabric-rolls.index');
+        Route::resource('fabric-receipts', TrcFabricReceiptController::class)
+            ->only(['index', 'create', 'store', 'show', 'destroy'])
+            ->parameters(['fabric-receipts' => 'receipt'])
+            ->names('fabric-receipts');
+        Route::resource('fabric-inspections', TrcFabricInspectionController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['fabric-inspections' => 'inspection'])
+            ->names('fabric-inspections');
+        Route::resource('fabric-issues', TrcFabricIssueController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['fabric-issues' => 'issue'])
+            ->names('fabric-issues');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

@@ -5,6 +5,7 @@ namespace ME\ProductionTrace\Http\Controllers;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use ME\ProductionTrace\Models\TrcFabricRoll;
 use ME\ProductionTrace\Models\TrcGarmentUnit;
 use ME\ProductionTrace\Models\TrcOperator;
 use ME\ProductionTrace\Models\TrcProductionPlan;
@@ -12,14 +13,36 @@ use ME\ProductionTrace\Services\BarcodeService;
 use Picqer\Barcode\BarcodeGeneratorPNG;
 
 /**
- * DomPDF label rendering for the two entities that actually exist yet
- * (garment piece from P2, operator card from P1) — see the Phase 3 plan's
- * "Scope trims": fabric roll / bundle / carton labels arrive with their
- * owning phases (P4/P5/P13), reusing this same barcode/PDF plumbing.
+ * DomPDF label rendering for every entity that has real data (garment piece
+ * and fabric roll from P2/P4, operator card from P1) — bundle/carton labels
+ * arrive with P5/P13, reusing this same barcode/PDF plumbing.
  */
 class TrcLabelController extends Controller
 {
     private const MAX_GARMENT_LABELS = 500;
+
+    public function fabricRoll(TrcFabricRoll $roll, BarcodeService $barcodes): Response
+    {
+        $this->authorize('trc_fabric_receipt.view');
+
+        $roll->load(['receiptItem.fabric', 'planLine.color', 'planLine.planStyle.plan']);
+
+        $barcode = $barcodes->resolve($roll->code);
+        if (! $barcode) {
+            abort(404, 'This roll has no active barcode — it may have been rejected and voided.');
+        }
+
+        $barcodes->reprint($barcode, auth()->user(), 1, 'Fabric roll label print');
+
+        $png = base64_encode((new BarcodeGeneratorPNG())->getBarcode($roll->code, BarcodeGeneratorPNG::TYPE_CODE_128, 2, 60));
+
+        $pdf = Pdf::loadView('production-trace::admin.labels.fabric-roll', [
+            'roll' => $roll,
+            'barcodePng' => $png,
+        ])->setPaper([0, 0, 283.5, 141.7]); // 100x50mm in points
+
+        return $pdf->stream("fabric-roll-{$roll->roll_no}.pdf");
+    }
 
     public function operatorCard(TrcOperator $operator, BarcodeService $barcodes): Response
     {
