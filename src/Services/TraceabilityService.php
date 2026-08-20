@@ -166,8 +166,13 @@ class TraceabilityService
                 $timeline[] = [
                     'stage' => 'Shipment',
                     'precise' => true,
-                    'at' => $shipmentCarton->shipment->shipment_date ?? $shipmentCarton->created_at,
-                    'detail' => "{$shipmentCarton->shipment->shipment_no} — status {$shipmentCarton->shipment->status}.",
+                    // shipment_date is date-only (midnight) while every other
+                    // entry here carries a full datetime, so sorting by it
+                    // would place same-day shipments ahead of earlier-that-day
+                    // events — created_at (full precision, "when this carton
+                    // was recorded as shipped") is used for ordering instead.
+                    'at' => $shipmentCarton->created_at,
+                    'detail' => "{$shipmentCarton->shipment->shipment_no} — status {$shipmentCarton->shipment->status}, date {$shipmentCarton->shipment->shipment_date?->format('d M Y')}.",
                 ];
             }
         }
