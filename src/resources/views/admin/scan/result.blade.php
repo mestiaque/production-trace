@@ -36,6 +36,16 @@
                     @endforelse
                 </div>
 
+                @if($barcode->type === 'garment')
+                    <a href="{{ route('tracing.scan.timeline', $barcode) }}" class="btn btn-outline-primary btn-sm">
+                        <i class="fa-solid fa-timeline"></i> Full Traceability Timeline
+                    </a>
+                @elseif(in_array($barcode->type, ['bundle', 'fabric_roll']))
+                    <a href="{{ route('tracing.scan.reverse-trace', $barcode) }}" class="btn btn-outline-primary btn-sm">
+                        <i class="fa-solid fa-diagram-project"></i> Reverse Trace (Downstream)
+                    </a>
+                @endif
+
                 @can('trc_barcode.reprint')
                     <button type="button" class="btn btn-outline-secondary btn-sm" data-toggle="modal" data-target="#reprintModal">
                         <i class="fa-solid fa-print"></i> Log Reprint

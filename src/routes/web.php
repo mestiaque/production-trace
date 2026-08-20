@@ -35,6 +35,7 @@ use ME\ProductionTrace\Http\Controllers\TrcCartonController;
 use ME\ProductionTrace\Http\Controllers\TrcFgReceiptController;
 use ME\ProductionTrace\Http\Controllers\TrcFgStockController;
 use ME\ProductionTrace\Http\Controllers\TrcShipmentController;
+use ME\ProductionTrace\Http\Controllers\TrcTraceabilityController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -54,6 +55,8 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::get('scan', [TrcScanController::class, 'index'])->name('scan.index');
         Route::post('scan', [TrcScanController::class, 'resolve'])->name('scan.resolve');
         Route::post('scan/{barcode}/reprint', [TrcScanController::class, 'reprint'])->name('scan.reprint');
+        Route::get('scan/{barcode}/timeline', [TrcTraceabilityController::class, 'timeline'])->name('scan.timeline');
+        Route::get('scan/{barcode}/reverse-trace', [TrcTraceabilityController::class, 'reverseTrace'])->name('scan.reverse-trace');
         Route::get('operators/{operator}/card', [TrcLabelController::class, 'operatorCard'])->name('operators.card');
         Route::get('production-plans/{plan}/labels/pdf', [TrcLabelController::class, 'garmentLabels'])->name('production-plans.labels.pdf');
         Route::get('cartons/{carton}/label', [TrcLabelController::class, 'carton'])->name('cartons.label');

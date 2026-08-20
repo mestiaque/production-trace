@@ -10,6 +10,9 @@ class ProductionTraceServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadRoutesFrom(__DIR__ . '/routes/web.php');
+        if (file_exists(__DIR__ . '/routes/api.php')) {
+            $this->loadRoutesFrom(__DIR__ . '/routes/api.php');
+        }
         $this->loadViewsFrom(__DIR__ . '/resources/views', 'production-trace');
         $this->loadMigrationsFrom(__DIR__ . '/database/migrations');
 
