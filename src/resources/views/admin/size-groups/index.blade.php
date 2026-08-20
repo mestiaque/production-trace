@@ -27,7 +27,7 @@
                     <button type="submit" class="btn btn-secondary w-100">Filter</button>
                 </div>
                 <div class="col-md-2">
-                    <a href="{{ route('tracing.size-groups.index') }}" class="btn btn-light w-100">Reset</a>
+                    <a href="{{ route('tracing.size_groups.index') }}" class="btn btn-light w-100">Reset</a>
                 </div>
             </form>
 
@@ -54,7 +54,7 @@
                                         </button>
                                     @endcan
                                     @can('trc_size_group.delete')
-                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteSizeGroupModal" data-action="{{ route('tracing.size-groups.destroy', $sizeGroup) }}">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteSizeGroupModal" data-action="{{ route('tracing.size_groups.destroy', $sizeGroup) }}">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     @endcan
@@ -65,7 +65,7 @@
                                 <div class="modal fade" id="editSizeGroupModal{{ $sizeGroup->id }}" tabindex="-1" aria-hidden="true">
                                     <div class="modal-dialog modal-lg">
                                         <div class="modal-content">
-                                            <form method="POST" action="{{ route('tracing.size-groups.update', $sizeGroup) }}">
+                                            <form method="POST" action="{{ route('tracing.size_groups.update', $sizeGroup) }}">
                                                 @csrf @method('PUT')
                                                 <div class="modal-header">
                                                     <h5 class="modal-title">Edit Size Group</h5>
@@ -99,7 +99,7 @@
     <div class="modal fade" id="createSizeGroupModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
-                <form method="POST" action="{{ route('tracing.size-groups.store') }}">
+                <form method="POST" action="{{ route('tracing.size_groups.store') }}">
                     @csrf
                     <div class="modal-header">
                         <h5 class="modal-title">Add Size Group</h5>

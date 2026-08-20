@@ -36,7 +36,7 @@
                     <button type="submit" class="btn btn-secondary w-100">Filter</button>
                 </div>
                 <div class="col-md-2">
-                    <a href="{{ route('tracing.defect-types.index') }}" class="btn btn-light w-100">Reset</a>
+                    <a href="{{ route('tracing.defect_types.index') }}" class="btn btn-light w-100">Reset</a>
                 </div>
             </form>
 
@@ -70,7 +70,7 @@
                                         </button>
                                     @endcan
                                     @can('trc_defect_type.delete')
-                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteDefectTypeModal" data-action="{{ route('tracing.defect-types.destroy', $defectType) }}">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteDefectTypeModal" data-action="{{ route('tracing.defect_types.destroy', $defectType) }}">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     @endcan
@@ -81,7 +81,7 @@
                                 <div class="modal fade" id="editDefectTypeModal{{ $defectType->id }}" tabindex="-1" aria-hidden="true">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
-                                            <form method="POST" action="{{ route('tracing.defect-types.update', $defectType) }}">
+                                            <form method="POST" action="{{ route('tracing.defect_types.update', $defectType) }}">
                                                 @csrf @method('PUT')
                                                 <div class="modal-header">
                                                     <h5 class="modal-title">Edit Defect Type</h5>
@@ -115,7 +115,7 @@
     <div class="modal fade" id="createDefectTypeModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <form method="POST" action="{{ route('tracing.defect-types.store') }}">
+                <form method="POST" action="{{ route('tracing.defect_types.store') }}">
                     @csrf
                     <div class="modal-header">
                         <h5 class="modal-title">Add Defect Type</h5>

@@ -27,7 +27,7 @@
                     <button type="submit" class="btn btn-secondary w-100">Filter</button>
                 </div>
                 <div class="col-md-2">
-                    <a href="{{ route('tracing.workflow-stages.index') }}" class="btn btn-light w-100">Reset</a>
+                    <a href="{{ route('tracing.workflow_stages.index') }}" class="btn btn-light w-100">Reset</a>
                 </div>
             </form>
 
@@ -57,7 +57,7 @@
                                         </button>
                                     @endcan
                                     @can('trc_workflow_stage.delete')
-                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteWorkflowStageModal" data-action="{{ route('tracing.workflow-stages.destroy', $stage) }}">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteWorkflowStageModal" data-action="{{ route('tracing.workflow_stages.destroy', $stage) }}">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     @endcan
@@ -68,7 +68,7 @@
                                 <div class="modal fade" id="editWorkflowStageModal{{ $stage->id }}" tabindex="-1" aria-hidden="true">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
-                                            <form method="POST" action="{{ route('tracing.workflow-stages.update', $stage) }}">
+                                            <form method="POST" action="{{ route('tracing.workflow_stages.update', $stage) }}">
                                                 @csrf @method('PUT')
                                                 <div class="modal-header">
                                                     <h5 class="modal-title">Edit Workflow Stage</h5>
@@ -102,7 +102,7 @@
     <div class="modal fade" id="createWorkflowStageModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <form method="POST" action="{{ route('tracing.workflow-stages.store') }}">
+                <form method="POST" action="{{ route('tracing.workflow_stages.store') }}">
                     @csrf
                     <div class="modal-header">
                         <h5 class="modal-title">Add Workflow Stage</h5>

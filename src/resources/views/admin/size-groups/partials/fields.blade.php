@@ -1,5 +1,5 @@
 {{-- props: sizeGroup (optional, for edit), sizesOptions --}}
-@php($idPrefix = $sizeGroup->id ?? 'new')
+@php $idPrefix = $sizeGroup->id ?? 'new'; @endphp
 <div class="mb-3">
     <label class="form-label">Name <span class="text-danger">*</span></label>
     <input type="text" name="name" class="form-control" value="{{ old('name', $sizeGroup->name ?? '') }}" required>

@@ -105,7 +105,7 @@ class TrcReportController extends Controller
             ->where('status', 'active')
             ->groupBy('current_stage')
             ->orderByDesc('qty')
-            ->get();
+            ->pluck('qty', 'current_stage');
 
         return view('production-trace::admin.reports.wip', compact('byStage'));
     }
