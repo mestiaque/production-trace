@@ -13,9 +13,9 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Production Plans</h5>
             <div>
-                @can('trc_production_plan_import.add')
+                {{-- @can('trc_production_plan_import.add')
                     <a href="{{ route('tracing.production-plans.import.create') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-file-import"></i> Import</a>
-                @endcan
+                @endcan --}}
                 @can('trc_production_plan.add')
                     <a href="{{ route('tracing.production-plans.create') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Plan</a>
                 @endcan

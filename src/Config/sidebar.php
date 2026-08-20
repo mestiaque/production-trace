@@ -6,12 +6,14 @@ return [
     [
         'group_title' => '',
         [
-            'title'      => 'Production Trace',
+            'title'      => 'Production Management',
             'icon'       => 'fa-solid fa-barcode',
             'icon_color' => 'text-purple',
             'permission' => '',
             'order'      => 12,
             'children'   => [
+                // ['title' => 'User Guideline', 'icon' => 'fa-solid fa-book-open', 'icon_color' => 'text-purple', 'permission' => '', 'route' => "$base/guide"],
+                ['title' => 'Dashboard', 'icon' => 'fa-solid fa-gauge-high', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/dashboard"],
                 [
                     'title'      => 'Masters',
                     'icon'       => 'fa-solid fa-database',
@@ -36,10 +38,10 @@ return [
                         ['title' => 'Workflow Stages', 'icon' => 'fa-solid fa-route', 'icon_color' => 'text-purple', 'permission' => 'trc_workflow_stage', 'route' => "$base/workflow-stages"],
                     ],
                 ],
-                ['title' => 'User Guideline', 'icon' => 'fa-solid fa-book-open', 'icon_color' => 'text-purple', 'permission' => '', 'route' => "$base/guide"],
+                // ['title' => 'User Guideline', 'icon' => 'fa-solid fa-book-open', 'icon_color' => 'text-purple', 'permission' => '', 'route' => "$base/guide"],
                 ['title' => 'Scan', 'icon' => 'fa-solid fa-barcode', 'icon_color' => 'text-purple', 'permission' => 'trc_barcode', 'route' => "$base/scan"],
                 ['title' => 'Production Plan', 'icon' => 'fa-solid fa-clipboard-list', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan', 'route' => "$base/production-plans"],
-                ['title' => 'Import Plan', 'icon' => 'fa-solid fa-file-import', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan_import', 'route' => "$base/production-plans/import"],
+                // ['title' => 'Import Plan', 'icon' => 'fa-solid fa-file-import', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan_import', 'route' => "$base/production-plans/import"],
                 [
                     'title'      => 'Fabric',
                     'icon'       => 'fa-solid fa-scroll',
@@ -134,7 +136,6 @@ return [
                     'icon_color' => 'text-purple',
                     'permission' => '',
                     'children'   => [
-                        ['title' => 'Management Dashboard', 'icon' => 'fa-solid fa-gauge-high', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/dashboard"],
                         ['title' => 'Daily Target/Achievement/DHU', 'icon' => 'fa-solid fa-table-list', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/daily-kpi"],
                         ['title' => 'Order/PO Status', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/order-status"],
                         ['title' => 'WIP Report', 'icon' => 'fa-solid fa-layer-group', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/wip"],

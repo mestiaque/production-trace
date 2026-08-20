@@ -1,7 +1,7 @@
 @extends(adminTheme() . 'layouts.app')
 
 @section('title')
-    <title>{{ websiteTitle('Production Trace — Management Dashboard') }}</title>
+    <title>{{ websiteTitle('Production Dashboard') }}</title>
 @endsection
 
 @section('contents')
@@ -28,7 +28,7 @@
     {{-- ── Section Header ── --}}
     <div class="d-flex align-items-center justify-content-between mb-3 mt-1">
         <h4 class="mb-0" style="font-size:17px;font-weight:700;">
-            <i class="fa-solid fa-barcode me-2" style="color:#2a4b7c;"></i> Production Trace — Management Dashboard
+            <i class="fa-solid fa-barcode me-2" style="color:#2a4b7c;"></i> Production Dashboard
         </h4>
     </div>
 

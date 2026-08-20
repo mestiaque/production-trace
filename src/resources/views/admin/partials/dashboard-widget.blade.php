@@ -35,7 +35,7 @@
 {{-- ── Section Header ── --}}
 <div class="d-flex align-items-center justify-content-between mb-3 mt-1">
     <h4 class="mb-0" style="font-size:17px;font-weight:700;">
-        <i class="fa-solid fa-barcode me-2" style="color:#2a4b7c;"></i> Production Trace Overview
+        <i class="fa-solid fa-barcode me-2" style="color:#2a4b7c;"></i> Production Overview
     </h4>
     @if(\Illuminate\Support\Facades\Route::has('tracing.dashboard.management'))
         <a href="{{ route('tracing.dashboard.management') }}" class="btn btn-sm btn-outline-secondary" style="font-size:12px;">
