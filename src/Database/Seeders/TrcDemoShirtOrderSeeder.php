@@ -88,7 +88,7 @@ class TrcDemoShirtOrderSeeder extends Seeder
         $this->info('Fabric receive, 4-point QC, issue to cutting...');
         $fabricIssues = $this->seedFabric($plan, $m);
 
-        $this->info('Cutting & bundling (Front + Back only)...');
+        $this->info('Cutting & bundling (8 parts: Front, Back, Sleeve L/R, Collar, Collar Band, Cuff, Pocket)...');
         $cuttings = $this->seedCutting($plan, $fabricIssues, $m);
 
         $this->info('Bundle QC + replacement cutting...');
@@ -342,7 +342,7 @@ class TrcDemoShirtOrderSeeder extends Seeder
     }
 
     // ------------------------------------------------------------------
-    // P5 — Cutting, Part Labels & Bundling (Front + Back only)
+    // P5 — Cutting, Part Labels & Bundling (all 8 shirt parts)
     // ------------------------------------------------------------------
 
     private function seedCutting(TrcProductionPlan $plan, array $fabricIssues, array $m): array
