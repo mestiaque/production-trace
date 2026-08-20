@@ -163,14 +163,31 @@ class TrcDemoShirtOrderSeeder extends Seeder
         $front = TrcPart::where('code', 'FRT')->firstOrFail();
         $back = TrcPart::where('code', 'BCK')->firstOrFail();
 
-        TrcStylePart::updateOrCreate(
-            ['style_id' => $style->id, 'part_id' => $front->id],
-            ['qty_per_garment' => 1, 'requires_embroidery' => true, 'requires_print' => false, 'is_critical' => true, 'created_by' => $this->user->id]
-        );
-        TrcStylePart::updateOrCreate(
-            ['style_id' => $style->id, 'part_id' => $back->id],
-            ['qty_per_garment' => 1, 'requires_embroidery' => false, 'requires_print' => true, 'is_critical' => true, 'created_by' => $this->user->id]
-        );
+        // A shirt's actual part list — front/back plus every other cut
+        // component (sleeves, collar + band, cuffs — two per garment,
+        // pocket). Only Front/Back carry a part-process flag; the rest
+        // are cut and bundle-QC'd like any other part but go straight
+        // from cutting to sewing.
+        $garmentParts = collect([
+            ['part' => $front, 'qty' => 1, 'requires_embroidery' => true, 'requires_print' => false, 'is_critical' => true],
+            ['part' => $back, 'qty' => 1, 'requires_embroidery' => false, 'requires_print' => true, 'is_critical' => true],
+            ['part' => TrcPart::where('code', 'SLL')->firstOrFail(), 'qty' => 1, 'requires_embroidery' => false, 'requires_print' => false, 'is_critical' => false],
+            ['part' => TrcPart::where('code', 'SLR')->firstOrFail(), 'qty' => 1, 'requires_embroidery' => false, 'requires_print' => false, 'is_critical' => false],
+            ['part' => TrcPart::where('code', 'COL')->firstOrFail(), 'qty' => 1, 'requires_embroidery' => false, 'requires_print' => false, 'is_critical' => true],
+            ['part' => TrcPart::where('code', 'CLB')->firstOrFail(), 'qty' => 1, 'requires_embroidery' => false, 'requires_print' => false, 'is_critical' => false],
+            ['part' => TrcPart::where('code', 'CUF')->firstOrFail(), 'qty' => 2, 'requires_embroidery' => false, 'requires_print' => false, 'is_critical' => false],
+            ['part' => TrcPart::where('code', 'PKT')->firstOrFail(), 'qty' => 1, 'requires_embroidery' => false, 'requires_print' => false, 'is_critical' => false],
+        ]);
+
+        foreach ($garmentParts as $gp) {
+            TrcStylePart::updateOrCreate(
+                ['style_id' => $style->id, 'part_id' => $gp['part']->id],
+                [
+                    'qty_per_garment' => $gp['qty'], 'requires_embroidery' => $gp['requires_embroidery'],
+                    'requires_print' => $gp['requires_print'], 'is_critical' => $gp['is_critical'], 'created_by' => $this->user->id,
+                ]
+            );
+        }
 
         $lines = collect(['SHIRT-L1', 'SHIRT-L2', 'SHIRT-L3', 'SHIRT-L4'])->map(
             fn ($code, $i) => TrcLine::firstOrCreate(['code' => $code], [
@@ -197,6 +214,7 @@ class TrcDemoShirtOrderSeeder extends Seeder
             'buyer' => $buyer, 'style' => $style, 'colors' => $colors, 'sizes' => $sizes,
             'season' => TrcSeason::firstOrFail(), 'product' => TrcProduct::firstOrFail(), 'sizeGroup' => $sizeGroup,
             'fabric' => $fabric, 'front' => $front, 'back' => $back,
+            'garmentParts' => $garmentParts->pluck('part')->values(),
             'lines' => $lines, 'operators' => $operators,
             'embVendor' => $embVendor, 'printVendor' => $printVendor,
             'fabricLocation' => $fabricLoc, 'fgLocation' => $fgLoc,
@@ -333,13 +351,18 @@ class TrcDemoShirtOrderSeeder extends Seeder
         $bundleGen = app(BundleGenerationService::class);
         $cuttings = [];
 
+        // Cuff is cut two-up per garment (two cuffs per shirt); every other
+        // part is one-up.
+        $qtyPerGarment = fn ($part) => $part->code === 'CUF' ? 2 : 1;
+
         foreach ($this->planLines($plan) as $i => $planLine) {
             $orderQtyPerSize = (int) $planLine->sizes->first()->order_qty;
             $items = [];
             foreach ($m['sizes'] as $sizeIndex => $size) {
-                foreach ([$m['front'], $m['back']] as $part) {
+                foreach ($m['garmentParts'] as $part) {
                     $overCut = ($i === 0 && $sizeIndex === 0 && $part->id === $m['front']->id);
-                    $items[] = ['part_id' => $part->id, 'size_id' => $size->id, 'cut_qty' => $overCut ? $orderQtyPerSize + 5 : $orderQtyPerSize];
+                    $cutQty = $orderQtyPerSize * $qtyPerGarment($part);
+                    $items[] = ['part_id' => $part->id, 'size_id' => $size->id, 'cut_qty' => $overCut ? $cutQty + 5 : $cutQty];
                 }
             }
 
@@ -350,7 +373,7 @@ class TrcDemoShirtOrderSeeder extends Seeder
                 'items' => $items,
             ], $this->user, canApproveExtra: true);
 
-            $bundleGen->generate($cutting, bundleSize: 50);
+            $bundleGen->generate($cutting, bundleSize: 100);
 
             $cuttings[] = $cutting;
         }
