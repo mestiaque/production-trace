@@ -36,6 +36,8 @@ use ME\ProductionTrace\Http\Controllers\TrcFgReceiptController;
 use ME\ProductionTrace\Http\Controllers\TrcFgStockController;
 use ME\ProductionTrace\Http\Controllers\TrcShipmentController;
 use ME\ProductionTrace\Http\Controllers\TrcTraceabilityController;
+use ME\ProductionTrace\Http\Controllers\TrcReportController;
+use ME\ProductionTrace\Http\Controllers\TrcDashboardController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
 use ME\ProductionTrace\Http\Controllers\TrcSizeGroupController;
@@ -189,6 +191,15 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::resource('shipments', TrcShipmentController::class)
             ->only(['index', 'create', 'store', 'show'])
             ->names('shipments');
+
+        // Phase 16 — Daily Target/Achievement/DHU report + reports +
+        // management dashboard (see work/prompt2.md §16, P16, Module 16).
+        Route::get('dashboard', [TrcDashboardController::class, 'management'])->name('dashboard.management');
+        Route::get('reports/daily-kpi', [TrcReportController::class, 'dailyKpi'])->name('reports.daily-kpi');
+        Route::get('reports/daily-kpi/export', [TrcReportController::class, 'dailyKpiExport'])->name('reports.daily-kpi.export');
+        Route::post('reports/daily-target', [TrcReportController::class, 'setTarget'])->name('reports.daily-target');
+        Route::get('reports/order-status', [TrcReportController::class, 'orderStatus'])->name('reports.order-status');
+        Route::get('reports/wip', [TrcReportController::class, 'wip'])->name('reports.wip');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

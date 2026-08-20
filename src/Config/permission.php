@@ -54,6 +54,10 @@ return [
         ],
         'trc_fg_receipt' => ['label' => 'FG Receipt', 'permissions' => ['list' => 'List', 'add' => 'Scan', 'view' => 'View', 'all' => 'All']],
         'trc_fg_stock' => ['label' => 'FG Stock Report', 'permissions' => ['view' => 'View', 'all' => 'All']],
+        'trc_reports' => [
+            'label' => 'Reports & Dashboards',
+            'permissions' => ['view' => 'View', 'set_target' => 'Set Daily Target', 'all' => 'All'],
+        ],
         'trc_shipment' => [
             'label' => 'Shipment / Dispatch',
             // 'approve' gates manual short-close — see ShipmentService::shortClose().

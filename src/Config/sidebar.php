@@ -80,6 +80,18 @@ return [
                     ],
                 ],
                 [
+                    'title'      => 'Reports & Dashboards',
+                    'icon'       => 'fa-solid fa-chart-line',
+                    'icon_color' => 'text-purple',
+                    'permission' => '',
+                    'children'   => [
+                        ['title' => 'Management Dashboard', 'icon' => 'fa-solid fa-gauge-high', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/dashboard"],
+                        ['title' => 'Daily Target/Achievement/DHU', 'icon' => 'fa-solid fa-table-list', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/daily-kpi"],
+                        ['title' => 'Order/PO Status', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/order-status"],
+                        ['title' => 'WIP Report', 'icon' => 'fa-solid fa-layer-group', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/wip"],
+                    ],
+                ],
+                [
                     'title'      => 'Sewing',
                     'icon'       => 'fa-solid fa-shirt',
                     'icon_color' => 'text-purple',
