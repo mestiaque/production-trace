@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use ME\ProductionTrace\Http\Controllers\TrcBundleController;
+use ME\ProductionTrace\Http\Controllers\TrcGuideController;
 use ME\ProductionTrace\Http\Controllers\TrcCuttingController;
 use ME\ProductionTrace\Http\Controllers\TrcDefectTypeController;
 use ME\ProductionTrace\Http\Controllers\TrcDepartmentController;
@@ -53,6 +54,9 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
     ->prefix($route['prefix'] ?? 'admin/production-trace')
     ->name($route['as'] ?? 'tracing.')
     ->group(function () {
+        // Bangla user guide — standalone reference page, no theme wrapper.
+        Route::get('guide', [TrcGuideController::class, 'index'])->name('guide.index');
+
         // Phase 3 — barcode engine / universal scan (see work/prompt2.md §16, P3).
         Route::get('scan', [TrcScanController::class, 'index'])->name('scan.index');
         Route::post('scan', [TrcScanController::class, 'resolve'])->name('scan.resolve');
