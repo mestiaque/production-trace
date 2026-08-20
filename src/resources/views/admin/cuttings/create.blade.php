@@ -30,7 +30,7 @@
             @if($selectedPlanLineId && $planLine)
                 @if($parts->isEmpty())
                     <div class="alert alert-warning">
-                        This style has no parts mapped yet. Go to <a href="{{ route('tracing.style-parts.index', ['style_id' => $planLine->planStyle->style_id]) }}">Style ↔ Part Mapping</a> first.
+                        This style has no parts mapped yet. Go to <a href="{{ route('tracing.style_parts.index', ['style_id' => $planLine->planStyle->style_id]) }}">Style ↔ Part Mapping</a> first.
                     </div>
                 @else
                     <form method="POST" action="{{ route('tracing.cuttings.store') }}">

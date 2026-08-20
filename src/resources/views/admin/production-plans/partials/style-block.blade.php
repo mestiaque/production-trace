@@ -32,7 +32,7 @@
                 </select>
             </div>
             <div class="col-md-2 mb-3 d-flex align-items-end">
-                <a href="{{ route('tracing.style-parts.index') }}?style_id={{ $styleData['style_id'] ?? '' }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100"><i class="fa-solid fa-link"></i> Part Mapping</a>
+                <a href="{{ route('tracing.style_parts.index') }}?style_id={{ $styleData['style_id'] ?? '' }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100"><i class="fa-solid fa-link"></i> Part Mapping</a>
             </div>
             <div class="col-12 mb-2">
                 <label class="form-label">Styling Note</label>

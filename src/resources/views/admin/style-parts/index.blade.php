@@ -32,7 +32,7 @@
                     <button type="submit" class="btn btn-secondary w-100">Filter</button>
                 </div>
                 <div class="col-md-2">
-                    <a href="{{ route('tracing.style-parts.index') }}" class="btn btn-light w-100">Reset</a>
+                    <a href="{{ route('tracing.style_parts.index') }}" class="btn btn-light w-100">Reset</a>
                 </div>
             </form>
 
@@ -58,7 +58,7 @@
                                         </button>
                                     @endcan
                                     @can('trc_style_part.delete')
-                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteStylePartModal" data-action="{{ route('tracing.style-parts.destroy', $styleyPart) }}">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#deleteStylePartModal" data-action="{{ route('tracing.style_parts.destroy', $styleyPart) }}">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     @endcan
@@ -69,7 +69,7 @@
                                 <div class="modal fade" id="editStylePartModal{{ $styleyPart->id }}" tabindex="-1" aria-hidden="true">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
-                                            <form method="POST" action="{{ route('tracing.style-parts.update', $styleyPart) }}">
+                                            <form method="POST" action="{{ route('tracing.style_parts.update', $styleyPart) }}">
                                                 @csrf @method('PUT')
                                                 <div class="modal-header">
                                                     <h5 class="modal-title">Edit Mapping</h5>
@@ -103,7 +103,7 @@
     <div class="modal fade" id="createStylePartModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <form method="POST" action="{{ route('tracing.style-parts.store') }}">
+                <form method="POST" action="{{ route('tracing.style_parts.store') }}">
                     @csrf
                     <div class="modal-header">
                         <h5 class="modal-title">Add Mapping</h5>
