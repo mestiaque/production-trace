@@ -5,7 +5,7 @@ namespace ME\ProductionTrace\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use ME\Merchandising\Models\Style;
+use ME\MerchandisingTrace\Models\Style;
 use ME\ProductionTrace\Http\Requests\TrcStylePartRequest;
 use ME\ProductionTrace\Models\TrcPart;
 use ME\ProductionTrace\Models\TrcStylePart;

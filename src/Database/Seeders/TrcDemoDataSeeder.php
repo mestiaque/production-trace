@@ -4,10 +4,10 @@ namespace ME\ProductionTrace\Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use ME\Merchandising\Models\Buyer;
-use ME\Merchandising\Models\Color;
-use ME\Merchandising\Models\Size;
-use ME\Merchandising\Models\Style;
+use ME\MerchandisingTrace\Models\Buyer;
+use ME\MerchandisingTrace\Models\Color;
+use ME\MerchandisingTrace\Models\Size;
+use ME\MerchandisingTrace\Models\Style;
 use ME\ProductionTrace\Models\TrcBundle;
 use ME\ProductionTrace\Models\TrcBundleQcInspection;
 use ME\ProductionTrace\Models\TrcCarton;

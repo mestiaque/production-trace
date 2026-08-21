@@ -14,7 +14,7 @@ class TrcPlanLine extends Model
     protected $table = 'trc_plan_lines';
 
     protected $fillable = [
-        'plan_style_id', 'sl_no', 'po_number', 'color_id', 'fabric_id', 'fabric_code',
+        'plan_style_id', 'sl_no', 'po_number', 'merch_order_id', 'color_id', 'fabric_id', 'fabric_code',
         'sample_rcv_status', 'trim_card_rcv_status', 'total_order_qty', 'shipped_qty',
         'sample_send_date', 'pp_meeting_date', 'plan_cut_date', 'plan_cut_close_date',
         'sewing_start_date', 'sewing_close_date', 'finishing_start_date', 'finishing_close_date',
@@ -35,7 +35,7 @@ class TrcPlanLine extends Model
 
     public function color(): BelongsTo
     {
-        return $this->belongsTo(\ME\Merchandising\Models\Color::class, 'color_id');
+        return $this->belongsTo(\ME\MerchandisingTrace\Models\Color::class, 'color_id');
     }
 
     public function fabric(): BelongsTo

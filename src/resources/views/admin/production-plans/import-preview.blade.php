@@ -12,7 +12,7 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Import Preview</h5>
-            <a href="{{ route('tracing.production-plans.import.create') }}" class="btn btn-light btn-sm"><i class="fa-solid fa-arrow-left"></i> Upload a different file</a>
+            <a href="{{ route('tracing.production-plans.import.create') }}" class="btn btn-light btn-sm"><i class="fa-solid fa-arrow-left"></i> Select different POs</a>
         </div>
         <div class="card-body">
             <div class="row mb-3">
@@ -41,15 +41,12 @@
                         <div class="table-responsive">
                             <table class="table table-bordered table-sm mb-0">
                                 <thead>
-                                    <tr><th>PO Number</th><th>Fabric</th><th>Sample RCV</th><th>Trim Card</th><th>Size Qty</th><th>Total</th><th>Shipment</th></tr>
+                                    <tr><th>PO Number</th><th>Size Qty</th><th>Total</th><th>Delivery</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach($style['lines'] as $line)
                                         <tr>
                                             <td>{{ $line['po_number'] }}</td>
-                                            <td>{{ $line['fabric_code'] }}</td>
-                                            <td>{{ ucfirst($line['sample_rcv_status']) }}</td>
-                                            <td>{{ ucfirst($line['trim_card_rcv_status']) }}</td>
                                             <td>{{ collect($line['sizes'])->map(fn ($qty, $sizeId) => $qty)->implode(', ') }} pcs across {{ count($line['sizes']) }} size(s)</td>
                                             <td class="fw-bold">{{ array_sum($line['sizes']) }}</td>
                                             <td>{{ $line['shipment_date'] }}</td>

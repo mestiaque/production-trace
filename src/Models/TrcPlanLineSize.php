@@ -22,7 +22,7 @@ class TrcPlanLineSize extends Model
 
     public function size(): BelongsTo
     {
-        return $this->belongsTo(\ME\Merchandising\Models\Size::class, 'size_id');
+        return $this->belongsTo(\ME\MerchandisingTrace\Models\Size::class, 'size_id');
     }
 
     public function garmentUnits(): HasMany

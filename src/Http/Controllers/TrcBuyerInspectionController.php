@@ -41,7 +41,7 @@ class TrcBuyerInspectionController extends Controller
         $this->authorize('trc_buyer_inspection.add');
 
         $planLinesOptions = TrcPlanLine::query()->with('planStyle', 'color')->orderByDesc('id')->limit(200)->get();
-        $buyersOptions = \ME\Merchandising\Models\Buyer::query()->orderBy('name')->get();
+        $buyersOptions = \ME\MerchandisingTrace\Models\Buyer::query()->orderBy('name')->get();
         $defectTypesOptions = TrcDefectType::query()->active()->stage('final')->orderBy('name')->get();
         $parent = $request->filled('parent_id') ? TrcBuyerInspection::find($request->query('parent_id')) : null;
 

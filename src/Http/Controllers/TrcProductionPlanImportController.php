@@ -5,12 +5,10 @@ namespace ME\ProductionTrace\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
-use ME\Merchandising\Models\Buyer;
-use ME\Merchandising\Models\Color;
-use ME\ProductionTrace\Imports\TrcPlanImport;
-use ME\ProductionTrace\Models\TrcFabric;
+use ME\MerchandisingTrace\Models\Buyer;
+use ME\MerchandisingTrace\Models\Order;
+use ME\ProductionTrace\Models\TrcPlanLine;
 use ME\ProductionTrace\Models\TrcProduct;
 use ME\ProductionTrace\Models\TrcProductionPlan;
 use ME\ProductionTrace\Models\TrcSeason;
@@ -22,15 +20,29 @@ class TrcProductionPlanImportController extends Controller
 {
     private const SESSION_KEY = 'trc_plan_import_parsed';
 
-    public function create(): View
+    public function create(Request $request): View
     {
         $this->authorize('trc_production_plan_import.add');
+
+        $ordersOptions = collect();
+        if ($request->filled('buyer_id')) {
+            $alreadyImported = TrcPlanLine::query()->whereNotNull('merch_order_id')->pluck('merch_order_id');
+
+            $ordersOptions = Order::query()
+                ->with(['style', 'items.color', 'items.size'])
+                ->where('buyer_id', $request->integer('buyer_id'))
+                ->whereNotIn('id', $alreadyImported)
+                ->orderByDesc('id')
+                ->get();
+        }
 
         return view('production-trace::admin.production-plans.import', [
             'buyersOptions' => Buyer::query()->active()->orderBy('name')->get(),
             'productsOptions' => TrcProduct::query()->active()->orderBy('name')->get(),
             'seasonsOptions' => TrcSeason::query()->active()->orderBy('year', 'desc')->get(),
-            'sizeGroupsOptions' => TrcSizeGroup::query()->active()->with('items.size')->orderBy('name')->get(),
+            'sizeGroupsOptions' => TrcSizeGroup::query()->active()->orderBy('name')->get(),
+            'ordersOptions' => $ordersOptions,
+            'selectedBuyerId' => $request->integer('buyer_id') ?: null,
         ]);
     }
 
@@ -45,88 +57,74 @@ class TrcProductionPlanImportController extends Controller
             'size_group_id' => ['required', 'integer', 'exists:trc_size_groups,id'],
             'up_date' => ['required', 'date'],
             'order_ref' => ['nullable', 'string', 'max:150'],
-            'file' => ['required', 'file', 'mimes:xlsx,xls,csv'],
+            'order_ids' => ['required', 'array', 'min:1'],
+            'order_ids.*' => ['integer', 'exists:mer_orders,id'],
         ]);
 
-        $sizeGroup = TrcSizeGroup::with('items.size')->findOrFail($request->size_group_id);
-        $sizeColumns = $sizeGroup->items->mapWithKeys(fn ($item) => [
-            Str::slug($item->size->name ?? '', '_') => $item->size_id,
-        ]);
-
-        $rows = (new TrcPlanImport())->toCollection($request->file('file'))->first() ?? collect();
-
-        $colorsByName = Color::query()->pluck('id', 'name')->mapWithKeys(fn ($id, $name) => [strtolower($name) => $id]);
-        $fabricsByCode = TrcFabric::query()->pluck('id', 'fabric_code')->mapWithKeys(fn ($id, $code) => [strtolower((string) $code) => $id]);
-
-        $dateFields = [
-            'sample_send_date', 'pp_meeting_date', 'plan_cut_date', 'plan_cut_close_date', 'sewing_start_date',
-            'sewing_close_date', 'finishing_start_date', 'finishing_close_date', 'fri_date', 'shipment_date',
-        ];
+        $orders = Order::query()
+            ->with(['style', 'items.color', 'items.size'])
+            ->whereIn('id', $request->input('order_ids'))
+            ->get();
 
         $styles = [];
         $errors = [];
 
-        foreach ($rows as $i => $rawRow) {
-            $rowNo = $i + 2; // 0-index + heading row
-            $row = collect($rawRow)->mapWithKeys(fn ($v, $k) => [strtolower(trim((string) $k)) => is_string($v) ? trim($v) : $v]);
-
-            $styleName = $row->get('style_name');
-            $poNumber = $row->get('po_number');
-            if (! $styleName || ! $poNumber) {
-                $errors[] = "Row {$rowNo}: style_name and po_number are required — skipped.";
+        foreach ($orders as $order) {
+            if ($order->items->isEmpty()) {
+                $errors[] = "PO {$order->po_number}: has no color/size breakdown in Merchandising — skipped.";
                 continue;
             }
 
-            $colorName = strtolower((string) $row->get('color_name'));
-            $colorId = $colorsByName->get($colorName);
-            if (! $colorId) {
-                $errors[] = "Row {$rowNo}: color '{$row->get('color_name')}' not found in Colors master — skipped.";
-                continue;
-            }
-
-            $sizes = [];
-            foreach ($sizeColumns as $columnKey => $sizeId) {
-                $qty = (int) ($row->get($columnKey) ?? 0);
-                if ($qty > 0) {
-                    $sizes[$sizeId] = $qty;
-                }
-            }
-            if (empty($sizes)) {
-                $errors[] = "Row {$rowNo}: no size quantity given — skipped.";
-                continue;
-            }
-
-            $styleKey = strtolower($styleName . '|' . ($row->get('style_no') ?? ''));
+            $styleKey = $order->style_id ?? ('desc:' . strtolower((string) $order->description));
             $styles[$styleKey] ??= [
-                'style_name' => $styleName,
-                'style_no' => $row->get('style_no'),
+                'style_id' => $order->style_id,
+                'style_name' => $order->style->name ?? $order->description ?? "PO {$order->po_number}",
+                'style_no' => $order->style->style_no ?? null,
                 'styling_confirmed' => 'no',
                 'lines' => [],
             ];
 
-            $lineData = [
-                'po_number' => $poNumber,
-                'color_id' => $colorId,
-                'fabric_id' => $fabricsByCode->get(strtolower((string) $row->get('fabric_code'))),
-                'fabric_code' => $row->get('fabric_code'),
-                'sample_rcv_status' => in_array(strtolower((string) $row->get('sample_rcv_status')), ['yes', 'y', '1'], true) ? 'yes' : 'no',
-                'trim_card_rcv_status' => in_array(strtolower((string) $row->get('trim_card_rcv_status')), ['yes', 'y', '1'], true) ? 'yes' : 'no',
-                'remarks' => $row->get('remarks'),
-                'sizes' => $sizes,
-            ];
-            foreach ($dateFields as $field) {
-                $lineData[$field] = $this->parseDate($row->get($field));
-            }
+            $itemsByColor = $order->items->groupBy('color_id');
+            foreach ($itemsByColor as $colorId => $items) {
+                if (! $colorId) {
+                    $errors[] = "PO {$order->po_number}: some size lines have no color set in Merchandising — skipped.";
+                    continue;
+                }
 
-            $styles[$styleKey]['lines'][] = $lineData;
+                $sizes = [];
+                foreach ($items as $item) {
+                    if ($item->size_id && $item->qty > 0) {
+                        $sizes[$item->size_id] = ($sizes[$item->size_id] ?? 0) + $item->qty;
+                    }
+                }
+                if (empty($sizes)) {
+                    continue;
+                }
+
+                $styles[$styleKey]['lines'][] = [
+                    'po_number' => $order->po_number,
+                    'merch_order_id' => $order->id,
+                    'color_id' => $colorId,
+                    'fabric_id' => null,
+                    'fabric_code' => null,
+                    'sample_rcv_status' => 'no',
+                    'trim_card_rcv_status' => 'no',
+                    'remarks' => $order->remarks,
+                    'shipment_date' => $order->delivery_date?->format('Y-m-d'),
+                    'sizes' => $sizes,
+                ];
+            }
         }
 
+        // Drop styles left with no lines (all their POs/colors were skipped above).
+        $styles = array_values(array_filter($styles, fn ($s) => ! empty($s['lines'])));
+
         if (empty($styles) && empty($errors)) {
-            $errors[] = 'No rows found in the uploaded file.';
+            $errors[] = 'No orders found to import.';
         }
 
         $header = $request->only(['buyer_id', 'product_id', 'season_id', 'size_group_id', 'up_date', 'order_ref']);
-        $parsed = ['header' => $header, 'styles' => array_values($styles), 'errors' => $errors];
+        $parsed = ['header' => $header, 'styles' => $styles, 'errors' => $errors];
 
         session([self::SESSION_KEY => $parsed]);
 
@@ -143,7 +141,7 @@ class TrcProductionPlanImportController extends Controller
 
         $parsed = session(self::SESSION_KEY);
         if (! $parsed || empty($parsed['styles'])) {
-            return redirect()->route('tracing.production-plans.import.create')->with('error', 'Nothing to import — please upload a file again.');
+            return redirect()->route('tracing.production-plans.import.create')->with('error', 'Nothing to import — please select POs again.');
         }
 
         $plan = DB::transaction(function () use ($parsed, $planNumbers, $planBuilder) {
@@ -167,22 +165,5 @@ class TrcProductionPlanImportController extends Controller
         session()->forget(self::SESSION_KEY);
 
         return redirect()->route('tracing.production-plans.show', $plan)->with('success', "Plan {$plan->plan_no} imported successfully.");
-    }
-
-    private function parseDate($val): ?string
-    {
-        if (! $val) {
-            return null;
-        }
-
-        try {
-            if (is_numeric($val)) {
-                return \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($val)->format('Y-m-d');
-            }
-
-            return \Illuminate\Support\Carbon::parse($val)->format('Y-m-d');
-        } catch (\Throwable $e) {
-            return null;
-        }
     }
 }

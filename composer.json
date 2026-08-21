@@ -20,7 +20,7 @@
         }
     },
     "require": {
-        "mestiaque/merchandising": "dev-main",
+        "mestiaque/merchandising-trace": "dev-main",
         "maatwebsite/excel": "^3.1",
         "picqer/php-barcode-generator": "^3.2",
         "barryvdh/laravel-dompdf": "^3.0"

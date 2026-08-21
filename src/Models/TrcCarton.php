@@ -41,7 +41,7 @@ class TrcCarton extends Model
 
     public function color(): BelongsTo
     {
-        return $this->belongsTo(\ME\Merchandising\Models\Color::class, 'color_id');
+        return $this->belongsTo(\ME\MerchandisingTrace\Models\Color::class, 'color_id');
     }
 
     public function creator(): BelongsTo

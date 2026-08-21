@@ -32,7 +32,7 @@ class TrcShipment extends Model
 
     public function buyer(): BelongsTo
     {
-        return $this->belongsTo(\ME\Merchandising\Models\Buyer::class, 'buyer_id');
+        return $this->belongsTo(\ME\MerchandisingTrace\Models\Buyer::class, 'buyer_id');
     }
 
     public function cartons(): HasMany

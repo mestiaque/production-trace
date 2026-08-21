@@ -25,7 +25,7 @@ class TrcPlanStyle extends Model
 
     public function style(): BelongsTo
     {
-        return $this->belongsTo(\ME\Merchandising\Models\Style::class, 'style_id');
+        return $this->belongsTo(\ME\MerchandisingTrace\Models\Style::class, 'style_id');
     }
 
     public function lines(): HasMany

@@ -43,12 +43,12 @@ class TrcBundle extends Model
 
     public function size(): BelongsTo
     {
-        return $this->belongsTo(\ME\Merchandising\Models\Size::class, 'size_id');
+        return $this->belongsTo(\ME\MerchandisingTrace\Models\Size::class, 'size_id');
     }
 
     public function color(): BelongsTo
     {
-        return $this->belongsTo(\ME\Merchandising\Models\Color::class, 'color_id');
+        return $this->belongsTo(\ME\MerchandisingTrace\Models\Color::class, 'color_id');
     }
 
     public function planLine(): BelongsTo

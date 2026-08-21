@@ -41,7 +41,7 @@ return [
                 // ['title' => 'User Guideline', 'icon' => 'fa-solid fa-book-open', 'icon_color' => 'text-purple', 'permission' => '', 'route' => "$base/guide"],
                 ['title' => 'Scan', 'icon' => 'fa-solid fa-barcode', 'icon_color' => 'text-purple', 'permission' => 'trc_barcode', 'route' => "$base/scan"],
                 ['title' => 'Production Plan', 'icon' => 'fa-solid fa-clipboard-list', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan', 'route' => "$base/production-plans"],
-                // ['title' => 'Import Plan', 'icon' => 'fa-solid fa-file-import', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan_import', 'route' => "$base/production-plans/import"],
+                ['title' => 'Import Plan', 'icon' => 'fa-solid fa-file-import', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan_import', 'route' => "$base/production-plans/import"],
                 [
                     'title'      => 'Fabric',
                     'icon'       => 'fa-solid fa-scroll',

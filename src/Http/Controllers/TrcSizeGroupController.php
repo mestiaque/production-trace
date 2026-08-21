@@ -6,7 +6,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
-use ME\Merchandising\Models\Size;
+use ME\MerchandisingTrace\Models\Size;
 use ME\ProductionTrace\Http\Requests\TrcSizeGroupRequest;
 use ME\ProductionTrace\Models\TrcSizeGroup;
 

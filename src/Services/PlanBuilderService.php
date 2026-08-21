@@ -6,9 +6,9 @@ use ME\ProductionTrace\Models\TrcProductionPlan;
 
 /**
  * Persists the styles[]/lines[]/sizes[] nested payload for a plan — shared
- * by the manual 3-level form (TrcProductionPlanController) and the Excel
- * import commit step (TrcProductionPlanImportController), so both paths
- * produce identical data.
+ * by the manual 3-level form (TrcProductionPlanController) and the
+ * Merchandising PO import commit step (TrcProductionPlanImportController),
+ * so both paths produce identical data.
  */
 class PlanBuilderService
 {
@@ -30,6 +30,7 @@ class PlanBuilderService
                 $line = $style->lines()->create([
                     'sl_no' => $slIndex + 1,
                     'po_number' => $lineData['po_number'],
+                    'merch_order_id' => $lineData['merch_order_id'] ?? null,
                     'color_id' => $lineData['color_id'],
                     'fabric_id' => $lineData['fabric_id'] ?? null,
                     'fabric_code' => $lineData['fabric_code'] ?? null,

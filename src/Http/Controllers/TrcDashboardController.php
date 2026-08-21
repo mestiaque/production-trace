@@ -4,7 +4,7 @@ namespace ME\ProductionTrace\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
-use ME\Merchandising\Models\Buyer;
+use ME\MerchandisingTrace\Models\Buyer;
 use ME\ProductionTrace\Models\TrcBuyerInspection;
 use ME\ProductionTrace\Models\TrcGarmentUnit;
 use ME\ProductionTrace\Models\TrcPlanLine;
