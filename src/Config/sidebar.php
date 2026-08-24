@@ -10,7 +10,7 @@ return [
             'icon'       => 'fa-solid fa-barcode',
             'icon_color' => 'text-purple',
             'permission' => '',
-            'order'      => 12,
+            'order'      => 14,
             'children'   => [
                 // ['title' => 'User Guideline', 'icon' => 'fa-solid fa-book-open', 'icon_color' => 'text-purple', 'permission' => '', 'route' => "$base/guide"],
                 ['title' => 'Dashboard', 'icon' => 'fa-solid fa-gauge-high', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/dashboard"],
