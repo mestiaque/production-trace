@@ -70,4 +70,15 @@ class TrcGarmentUnit extends Model
     {
         return $query->where('current_stage', $stage);
     }
+
+    /**
+     * Soft reference to mer_styles.id (Merchandising package), used by
+     * StageGateService to resolve this piece's configured route. Null when
+     * the plan style has no style master linked yet — StageGateService
+     * falls back to the default route in that case.
+     */
+    public function resolveStyleId(): ?int
+    {
+        return $this->planLineSize?->planLine?->planStyle?->style_id;
+    }
 }

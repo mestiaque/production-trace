@@ -59,8 +59,12 @@ class TrcMasterSeeder extends Seeder
             ['code' => 'sewing_qc', 'name' => 'Sewing QC (Inline + Endline)', 'applies_to' => 'garment'],
             ['code' => 'washing', 'name' => 'Washing', 'applies_to' => 'garment', 'is_optional' => true],
             ['code' => 'washing_qc', 'name' => 'Washing QC', 'applies_to' => 'garment', 'is_optional' => true],
-            ['code' => 'print_garment', 'name' => 'Print — Garment Level', 'applies_to' => 'garment', 'is_optional' => true],
-            ['code' => 'print_garment_qc', 'name' => 'Print QC — Garment Level', 'applies_to' => 'garment', 'is_optional' => true],
+            // Codes must match TrcGarmentUnit::current_stage exactly (set by
+            // GarmentProcessJobService/GarmentProcessQcService as 'printing'
+            // / 'printing_qc') — StageGateService resolves routing by
+            // comparing these codes against that live column.
+            ['code' => 'printing', 'name' => 'Print — Garment Level', 'applies_to' => 'garment', 'is_optional' => true],
+            ['code' => 'printing_qc', 'name' => 'Print QC — Garment Level', 'applies_to' => 'garment', 'is_optional' => true],
             ['code' => 'finishing', 'name' => 'Finishing', 'applies_to' => 'garment'],
             ['code' => 'internal_final_qc', 'name' => 'Internal Final QC (AQL)', 'applies_to' => 'garment'],
             ['code' => 'buyer_qc', 'name' => 'Buyer Final QC / Inspection', 'applies_to' => 'garment'],

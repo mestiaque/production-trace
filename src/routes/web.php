@@ -46,6 +46,8 @@ use ME\ProductionTrace\Http\Controllers\TrcStylePartController;
 use ME\ProductionTrace\Http\Controllers\TrcTrimController;
 use ME\ProductionTrace\Http\Controllers\TrcVendorController;
 use ME\ProductionTrace\Http\Controllers\TrcWarehouseController;
+use ME\ProductionTrace\Http\Controllers\TrcCapacityPlanController;
+use ME\ProductionTrace\Http\Controllers\TrcStyleWorkflowController;
 use ME\ProductionTrace\Http\Controllers\TrcWorkflowStageController;
 
 $route = config('production-trace.route');
@@ -247,4 +249,12 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
             ->only(['index', 'store', 'update', 'destroy'])
             ->parameters(['workflow-stages' => 'workflow_stage'])
             ->names('workflow_stages');
+        Route::resource('style-workflows', TrcStyleWorkflowController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->parameters(['style-workflows' => 'style_workflow'])
+            ->names('style_workflows');
+        Route::resource('capacity-plans', TrcCapacityPlanController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->parameters(['capacity-plans' => 'capacity_plan'])
+            ->names('capacity_plans');
     });

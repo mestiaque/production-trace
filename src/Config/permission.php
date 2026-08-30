@@ -89,5 +89,7 @@ return [
         'trc_location' => ['label' => 'Locations', 'permissions' => $crud],
         'trc_machine' => ['label' => 'Machines', 'permissions' => $crud],
         'trc_workflow_stage' => ['label' => 'Workflow Stages', 'permissions' => $crud],
+        'trc_style_workflow' => ['label' => 'Style Workflow Routes', 'permissions' => $crud],
+        'trc_capacity_plan' => ['label' => 'Capacity Planning (IE)', 'permissions' => $crud],
     ],
 ];

@@ -1,0 +1,636 @@
+// Production Trace — ERD (dbml, view at https://dbdiagram.io)
+// Generated from src/database/migrations. Soft references to the
+// merchandising-trace package (buyer_id, style_id, color_id, size_id,
+// merch_order_id) are annotated but not drawn as FKs, since that
+// package's tables (mer_buyers, mer_styles, mer_colors, mer_sizes,
+// mer_sales_contract_pos) live outside this schema.
+
+Table trc_seasons {
+  id bigint [pk]
+  name varchar
+  code varchar [unique]
+  year int
+  is_active boolean
+}
+
+Table trc_products {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+}
+
+Table trc_size_groups {
+  id bigint [pk]
+  name varchar
+}
+
+Table trc_size_group_items {
+  id bigint [pk]
+  size_group_id bigint [ref: > trc_size_groups.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  sort_order int
+}
+
+Table trc_fabrics {
+  id bigint [pk]
+  fabric_code varchar [unique]
+  description varchar
+  composition varchar
+  gsm decimal
+  width decimal
+}
+
+Table trc_trims {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  type varchar
+}
+
+Table trc_parts {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  sort_order int
+}
+
+Table trc_style_parts {
+  id bigint [pk]
+  style_id bigint [note: 'soft ref: mer_styles.id']
+  part_id bigint [ref: > trc_parts.id]
+  qty_per_garment int
+  requires_embroidery boolean
+  requires_print boolean
+  is_critical boolean
+}
+
+Table trc_lines {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  capacity_per_hour int
+  supervisor_id bigint [note: 'ref: users.id']
+}
+
+Table trc_operators {
+  id bigint [pk]
+  card_no varchar [unique]
+  name varchar
+  line_id bigint [ref: > trc_lines.id, note: 'nullable']
+}
+
+Table trc_departments {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+}
+
+Table trc_defect_types {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  stage varchar
+  severity varchar
+}
+
+Table trc_vendors {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  type varchar
+}
+
+Table trc_warehouses {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+}
+
+Table trc_locations {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  warehouse_id bigint [ref: > trc_warehouses.id, note: 'nullable']
+}
+
+Table trc_machines {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  line_id bigint [ref: > trc_lines.id, note: 'nullable']
+}
+
+Table trc_workflow_stages {
+  id bigint [pk]
+  code varchar [unique]
+  name varchar
+  sequence int
+  is_optional boolean
+  applies_to varchar [note: 'bundle | garment']
+  is_active boolean
+}
+
+Table trc_style_workflows {
+  id bigint [pk]
+  style_id bigint [note: 'soft ref: mer_styles.id, nullable = system default']
+  workflow_stage_id bigint [ref: > trc_workflow_stages.id]
+  sequence int
+  is_required boolean
+}
+
+// -------------------- Production Plan --------------------
+
+Table trc_production_plans {
+  id bigint [pk]
+  plan_no varchar [unique]
+  buyer_id bigint [note: 'soft ref: mer_buyers.id']
+  product_id bigint [ref: > trc_products.id]
+  season_id bigint [ref: > trc_seasons.id, note: 'nullable']
+  size_group_id bigint [ref: > trc_size_groups.id]
+  up_date date
+  status varchar [note: 'draft, confirmed, in_production, closed, cancelled']
+}
+
+Table trc_plan_styles {
+  id bigint [pk]
+  production_plan_id bigint [ref: > trc_production_plans.id]
+  style_id bigint [note: 'soft ref: mer_styles.id, nullable']
+  style_name varchar
+  styling_confirmed varchar [note: 'yes, no, partial']
+}
+
+Table trc_plan_lines {
+  id bigint [pk]
+  plan_style_id bigint [ref: > trc_plan_styles.id]
+  po_number varchar
+  color_id bigint [note: 'soft ref: mer_colors.id']
+  fabric_id bigint [ref: > trc_fabrics.id, note: 'nullable']
+  merch_order_id bigint [note: 'soft ref: mer_sales_contract_pos.id, nullable — merchandising handover bridge']
+  total_order_qty int
+  status varchar [note: 'pending..closed']
+}
+
+Table trc_plan_line_sizes {
+  id bigint [pk]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  order_qty int
+  cut_qty int
+  sewn_qty int
+  finished_qty int
+  passed_qty int
+  approved_qty int
+  packed_qty int
+  shipped_qty int
+  reject_qty int
+}
+
+Table trc_garment_units {
+  id bigint [pk]
+  plan_line_size_id bigint [ref: > trc_plan_line_sizes.id]
+  code varchar [unique]
+  serial int
+  current_stage varchar
+  status varchar [note: 'active, rework, rejected, lost']
+  line_id bigint [ref: > trc_lines.id, note: 'nullable']
+  operator_id bigint [ref: > trc_operators.id, note: 'nullable']
+  bundle_id bigint [ref: > trc_bundles.id, note: 'nullable']
+  carton_id bigint [ref: > trc_cartons.id, note: 'nullable']
+}
+
+// -------------------- Barcode engine --------------------
+
+Table trc_barcodes {
+  id bigint [pk]
+  code varchar [unique]
+  type varchar [note: 'fabric_roll, bundle, garment, carton, operator, line']
+  barcodeable_type varchar
+  barcodeable_id bigint
+  printed_count int
+  is_active boolean
+}
+
+Table trc_code_sequences {
+  id bigint [pk]
+  key varchar
+  year int
+  last_no int
+}
+
+Table trc_barcode_print_logs {
+  id bigint [pk]
+  barcode_id bigint [ref: > trc_barcodes.id]
+  printed_by bigint [note: 'ref: users.id']
+  copies int
+  reason varchar
+}
+
+// -------------------- Fabric --------------------
+
+Table trc_fabric_receipts {
+  id bigint [pk]
+  plan_line_id bigint [ref: > trc_plan_lines.id, note: 'nullable']
+  fabric_id bigint [ref: > trc_fabrics.id]
+  challan_no varchar
+  received_qty decimal
+}
+
+Table trc_fabric_receipt_items {
+  id bigint [pk]
+  fabric_receipt_id bigint [ref: > trc_fabric_receipts.id]
+}
+
+Table trc_fabric_rolls {
+  id bigint [pk]
+  fabric_receipt_item_id bigint [ref: > trc_fabric_receipt_items.id]
+  plan_line_id bigint [ref: > trc_plan_lines.id, note: 'nullable']
+  roll_no varchar
+  code varchar [unique, note: 'barcode']
+  qc_status varchar [note: 'pending, pass, hold, reject']
+  balance_qty decimal
+  status varchar [note: 'in_store, issued, consumed, returned']
+}
+
+Table trc_fabric_inspections {
+  id bigint [pk]
+  fabric_roll_id bigint [ref: > trc_fabric_rolls.id]
+  result varchar [note: 'pass, hold, reject']
+  points_per_100sqyd decimal
+}
+
+Table trc_fabric_inspection_defects {
+  id bigint [pk]
+  fabric_inspection_id bigint [ref: > trc_fabric_inspections.id]
+  defect_type_id bigint [ref: > trc_defect_types.id]
+}
+
+Table trc_fabric_issues {
+  id bigint [pk]
+  issue_no varchar [unique]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+}
+
+Table trc_fabric_issue_items {
+  id bigint [pk]
+  fabric_issue_id bigint [ref: > trc_fabric_issues.id]
+  fabric_roll_id bigint [ref: > trc_fabric_rolls.id]
+  issued_qty decimal
+}
+
+// -------------------- Cutting & Bundling --------------------
+
+Table trc_cuttings {
+  id bigint [pk]
+  cut_no varchar [unique]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  fabric_issue_id bigint [ref: > trc_fabric_issues.id, note: 'nullable']
+  status varchar [note: 'open, completed, closed']
+}
+
+Table trc_cutting_items {
+  id bigint [pk]
+  cutting_id bigint [ref: > trc_cuttings.id]
+  part_id bigint [ref: > trc_parts.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  required_qty int
+  cut_qty int
+}
+
+Table trc_bundles {
+  id bigint [pk]
+  bundle_no varchar [unique]
+  code varchar [unique, note: 'barcode']
+  cutting_id bigint [ref: > trc_cuttings.id]
+  cutting_item_id bigint [ref: > trc_cutting_items.id]
+  part_id bigint [ref: > trc_parts.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  bundle_qty int
+  ok_qty int
+  reject_qty int
+  replaced_qty int
+  requires_embroidery boolean
+  requires_print boolean
+  qc_status varchar
+  status varchar [note: 'open..consumed']
+  current_stage varchar
+}
+
+Table trc_bundle_qc_inspections {
+  id bigint [pk]
+  bundle_id bigint [ref: > trc_bundles.id]
+  pass_qty int
+  reject_qty int
+  is_replacement_pass boolean
+  result varchar
+}
+
+Table trc_bundle_qc_defects {
+  id bigint [pk]
+  bundle_qc_inspection_id bigint [ref: > trc_bundle_qc_inspections.id]
+  defect_type_id bigint [ref: > trc_defect_types.id]
+}
+
+Table trc_replacement_cuttings {
+  id bigint [pk]
+  ref_no varchar [unique]
+  bundle_id bigint [ref: > trc_bundles.id]
+  requested_qty int
+  cut_qty int
+  received_qty int
+  status varchar [note: 'requested, cut, received, closed']
+}
+
+// -------------------- Part-level processes --------------------
+
+Table trc_part_process_jobs {
+  id bigint [pk]
+  job_no varchar [unique]
+  process_type varchar [note: 'embroidery, print']
+  vendor_id bigint [ref: > trc_vendors.id, note: 'nullable']
+  status varchar
+}
+
+Table trc_part_process_job_items {
+  id bigint [pk]
+  job_id bigint [ref: > trc_part_process_jobs.id]
+  bundle_id bigint [ref: > trc_bundles.id]
+  issue_qty int
+  receive_qty int
+}
+
+Table trc_part_process_qc {
+  id bigint [pk]
+  job_item_id bigint [ref: > trc_part_process_job_items.id]
+  bundle_id bigint [ref: > trc_bundles.id]
+  result varchar
+}
+
+Table trc_part_process_qc_defects {
+  id bigint [pk]
+  part_process_qc_id bigint [ref: > trc_part_process_qc.id]
+  defect_type_id bigint [ref: > trc_defect_types.id]
+}
+
+// -------------------- Sewing --------------------
+
+Table trc_sewing_inputs {
+  id bigint [pk]
+  bundle_id bigint [ref: > trc_bundles.id]
+  line_id bigint [ref: > trc_lines.id]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  input_qty int
+}
+
+Table trc_sewing_outputs {
+  id bigint [pk]
+  line_id bigint [ref: > trc_lines.id]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  operator_id bigint [ref: > trc_operators.id, note: 'nullable']
+  output_qty int
+}
+
+Table trc_sewing_hourly_targets {
+  id bigint [pk]
+  line_id bigint [ref: > trc_lines.id]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  target_qty int
+  achieved_qty int
+}
+
+Table trc_operator_line_assignments {
+  id bigint [pk]
+  operator_id bigint [ref: > trc_operators.id]
+  line_id bigint [ref: > trc_lines.id]
+  date date
+}
+
+Table trc_sewing_qc_inspections {
+  id bigint [pk]
+  garment_unit_id bigint [ref: > trc_garment_units.id, note: 'nullable']
+  line_id bigint [ref: > trc_lines.id]
+  dhu decimal
+  result varchar
+}
+
+Table trc_sewing_qc_defects {
+  id bigint [pk]
+  sewing_qc_inspection_id bigint [ref: > trc_sewing_qc_inspections.id]
+  defect_type_id bigint [ref: > trc_defect_types.id]
+  garment_unit_id bigint [ref: > trc_garment_units.id, note: 'nullable']
+  operator_id bigint [ref: > trc_operators.id, note: 'nullable']
+}
+
+Table trc_rework_logs {
+  id bigint [pk]
+  garment_unit_id bigint [ref: > trc_garment_units.id, note: 'nullable']
+  defect_type_id bigint [ref: > trc_defect_types.id]
+  status varchar
+}
+
+// -------------------- Washing / Garment Print --------------------
+
+Table trc_garment_process_jobs {
+  id bigint [pk]
+  process_type varchar [note: 'wash, print']
+  vendor_id bigint [ref: > trc_vendors.id, note: 'nullable']
+  status varchar
+}
+
+Table trc_garment_process_job_items {
+  id bigint [pk]
+  job_id bigint [ref: > trc_garment_process_jobs.id]
+  garment_unit_id bigint [ref: > trc_garment_units.id]
+}
+
+Table trc_garment_process_qc {
+  id bigint [pk]
+  job_item_id bigint [ref: > trc_garment_process_job_items.id]
+  result varchar
+}
+
+Table trc_garment_process_qc_defects {
+  id bigint [pk]
+  garment_process_qc_id bigint [ref: > trc_garment_process_qc.id]
+  defect_type_id bigint [ref: > trc_defect_types.id]
+}
+
+// -------------------- Finishing & Final QC --------------------
+
+Table trc_finishing_records {
+  id bigint [pk]
+  garment_unit_id bigint [ref: > trc_garment_units.id]
+  result varchar
+}
+
+Table trc_aql_tables {
+  id bigint [pk]
+  aql_level decimal
+  lot_size_from int
+  lot_size_to int
+  sample_size int
+  accept_no int
+  reject_no int
+}
+
+Table trc_internal_final_inspections {
+  id bigint [pk]
+  inspection_no varchar [unique]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  aql_level decimal
+  result varchar
+}
+
+Table trc_internal_final_defects {
+  id bigint [pk]
+  internal_final_inspection_id bigint [ref: > trc_internal_final_inspections.id]
+  defect_type_id bigint [ref: > trc_defect_types.id]
+}
+
+// -------------------- Buyer QC & Approval --------------------
+
+Table trc_buyer_inspections {
+  id bigint [pk]
+  inspection_no varchar [unique]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  buyer_id bigint [note: 'soft ref: mer_buyers.id, nullable']
+  parent_inspection_id bigint [ref: > trc_buyer_inspections.id, note: 'nullable — re-inspection chain']
+  result varchar [note: 'approved, hold, rejected']
+}
+
+Table trc_buyer_inspection_defects {
+  id bigint [pk]
+  buyer_inspection_id bigint [ref: > trc_buyer_inspections.id]
+  defect_type_id bigint [ref: > trc_defect_types.id]
+}
+
+Table trc_buyer_approvals {
+  id bigint [pk]
+  buyer_inspection_id bigint [ref: - trc_buyer_inspections.id, unique]
+  released_qty int
+  status varchar [note: 'released, pending, re_inspection']
+}
+
+// -------------------- Packing / FG / Dispatch --------------------
+
+Table trc_packing_lists {
+  id bigint [pk]
+  pl_no varchar [unique]
+  buyer_id bigint [note: 'soft ref: mer_buyers.id']
+  pack_type varchar [note: 'solid, ratio, assorted']
+  status varchar
+}
+
+Table trc_packing_ratios {
+  id bigint [pk]
+  packing_list_id bigint [ref: > trc_packing_lists.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  color_id bigint [note: 'soft ref: mer_colors.id']
+  ratio_qty int
+}
+
+Table trc_cartons {
+  id bigint [pk]
+  packing_list_id bigint [ref: > trc_packing_lists.id]
+  carton_no varchar
+  code varchar [unique, note: 'barcode']
+  status varchar [note: 'open, closed, fg_received, shipped']
+}
+
+Table trc_carton_items {
+  id bigint [pk]
+  carton_id bigint [ref: > trc_cartons.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  color_id bigint [note: 'soft ref: mer_colors.id']
+  qty int
+}
+
+Table trc_carton_garment_units {
+  id bigint [pk]
+  carton_id bigint [ref: > trc_cartons.id]
+  garment_unit_id bigint [ref: - trc_garment_units.id, unique]
+}
+
+Table trc_fg_receipts {
+  id bigint [pk]
+  receipt_no varchar [unique]
+  carton_id bigint [ref: > trc_cartons.id]
+  location_id bigint [ref: > trc_locations.id]
+}
+
+Table trc_fg_receipt_items {
+  id bigint [pk]
+  fg_receipt_id bigint [ref: > trc_fg_receipts.id]
+}
+
+Table trc_fg_stock {
+  id bigint [pk]
+  plan_line_id bigint [ref: > trc_plan_lines.id]
+  size_id bigint [note: 'soft ref: mer_sizes.id']
+  color_id bigint [note: 'soft ref: mer_colors.id']
+  location_id bigint [ref: > trc_locations.id]
+  carton_qty int
+  piece_qty int
+}
+
+Table trc_shipments {
+  id bigint [pk]
+  shipment_no varchar [unique]
+  plan_id bigint [ref: > trc_production_plans.id]
+  buyer_id bigint [note: 'soft ref: mer_buyers.id']
+  status varchar [note: 'draft, dispatched, delivered']
+}
+
+Table trc_shipment_cartons {
+  id bigint [pk]
+  shipment_id bigint [ref: > trc_shipments.id]
+  carton_id bigint [ref: - trc_cartons.id, unique]
+}
+
+// -------------------- Cross-cutting --------------------
+
+Table trc_stage_scans {
+  id bigint [pk]
+  barcode_code varchar
+  scannable_type varchar
+  scannable_id bigint
+  stage varchar
+  action varchar [note: 'in, out, qc_pass, qc_fail, rework, reject, pack, ship']
+  line_id bigint [ref: > trc_lines.id, note: 'nullable']
+  operator_id bigint [ref: > trc_operators.id, note: 'nullable']
+  plan_line_id bigint [ref: > trc_plan_lines.id, note: 'nullable']
+  scanned_by bigint [note: 'ref: users.id']
+}
+
+Table trc_daily_targets {
+  id bigint [pk]
+  date date
+  plan_line_id bigint [ref: > trc_plan_lines.id, note: 'nullable']
+  line_id bigint [ref: > trc_lines.id, note: 'nullable']
+  department_id bigint [ref: > trc_departments.id]
+  stage varchar
+  target_qty int
+}
+
+Table trc_capacity_plans {
+  id bigint [pk]
+  line_id bigint [ref: > trc_lines.id]
+  plan_line_id bigint [ref: > trc_plan_lines.id, note: 'nullable']
+  plan_date date
+  working_minutes_per_operator int
+  operators_available int
+  efficiency_percent decimal
+  smv decimal
+  target_pieces int [note: 'nullable']
+  capacity_pieces int [note: 'computed']
+  operators_required int [note: 'computed']
+  shortage_operators int [note: 'computed']
+}
+
+Table trc_api_idempotency_keys {
+  id bigint [pk]
+  idempotency_key varchar [unique]
+  user_id bigint [note: 'ref: users.id']
+  response json
+}

@@ -11,9 +11,16 @@ use ME\ProductionTrace\Models\TrcGarmentUnit;
  * status=rework, so P11 only has to call it — the same pattern
  * BundleStageGateService follows for stages built ahead of their
  * consumers.
+ *
+ * Stage-sequence checks (which stage may legally come next) are delegated
+ * to StageGateService — the single, style-aware source of truth from
+ * work/prompt.md §8 — rather than hard-coded here.
  */
 class GarmentStageGateService
 {
+    public function __construct(private StageGateService $stageGate = new StageGateService)
+    {
+    }
     public function assertNotInRework(TrcGarmentUnit $garment): void
     {
         if ($garment->status === 'rework') {
@@ -49,7 +56,9 @@ class GarmentStageGateService
             throw new \RuntimeException("Piece {$garment->code} is already open in an unclosed {$processType} job.");
         }
 
-        if ($garment->current_stage !== 'sewing_qc') {
+        $toStage = $processType === 'print' ? 'printing' : 'washing';
+
+        if (! $this->stageGate->canMove($garment->resolveStyleId(), 'garment', $garment->current_stage, $toStage)) {
             throw new \RuntimeException("Piece {$garment->code} has not passed Sewing QC yet (current stage: {$garment->current_stage}) — it cannot be issued to {$processType}.");
         }
     }
@@ -57,9 +66,10 @@ class GarmentStageGateService
     /**
      * work/prompt2.md §6 Module 09 — a piece may enter Finishing once it's
      * passed sewing QC (and, if it went through the conditional Wash/
-     * Garment Print of P10, passed that QC too). Wash/print being
-     * conditional means any of the three "*_qc" stages is a valid
-     * entry point — there's no single required prior stage.
+     * Garment Print of P10, passed that QC too). Whether Wash/Print are
+     * required, optional, or skipped entirely for this piece's style is
+     * resolved dynamically by StageGateService (trc_style_workflows /
+     * trc_workflow_stages) rather than assumed here.
      */
     public function assertReadyForFinishing(TrcGarmentUnit $garment): void
     {
@@ -74,7 +84,7 @@ class GarmentStageGateService
             throw new \RuntimeException("Piece {$garment->code} already has an open Finishing attempt.");
         }
 
-        if (! in_array($garment->current_stage, ['sewing_qc', 'washing_qc', 'printing_qc'], true)) {
+        if (! $this->stageGate->canMove($garment->resolveStyleId(), 'garment', $garment->current_stage, 'finishing')) {
             throw new \RuntimeException("Piece {$garment->code} is not ready for Finishing (current stage: {$garment->current_stage}).");
         }
     }

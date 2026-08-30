@@ -139,14 +139,14 @@ class TrcDemoShirtOrderSeeder extends Seeder
         $buyer = Buyer::firstOrFail();
 
         $colors = collect([
-            Color::firstOrCreate(['name' => 'Black'], ['code' => 'BLK', 'is_active' => true, 'created_by' => $this->user->id]),
-            Color::firstOrCreate(['name' => 'White'], ['code' => 'WHT', 'is_active' => true, 'created_by' => $this->user->id]),
-            Color::firstOrCreate(['name' => 'Navy Blue'], ['code' => 'NVY', 'is_active' => true, 'created_by' => $this->user->id]),
+            Color::firstOrCreate(['name' => 'Black'], ['code' => 'BLK', 'is_active' => true]),
+            Color::firstOrCreate(['name' => 'White'], ['code' => 'WHT', 'is_active' => true]),
+            Color::firstOrCreate(['name' => 'Navy Blue'], ['code' => 'NVY', 'is_active' => true]),
         ]);
 
         $sizeNames = ['S', 'M', 'L', 'XL', 'XXL'];
         $sizes = collect($sizeNames)->map(
-            fn ($name, $i) => Size::firstOrCreate(['name' => $name], ['sort_order' => $i + 1, 'is_active' => true, 'created_by' => $this->user->id])
+            fn ($name, $i) => Size::firstOrCreate(['name' => $name], ['sort_order' => $i + 1, 'is_active' => true])
         );
 
         $sizeGroup = TrcSizeGroup::firstOrCreate(['name' => 'Shirt Size Range (S-XXL)'], ['created_by' => $this->user->id]);
@@ -216,7 +216,8 @@ class TrcDemoShirtOrderSeeder extends Seeder
 
         return [
             'buyer' => $buyer, 'style' => $style, 'colors' => $colors, 'sizes' => $sizes,
-            'season' => TrcSeason::firstOrFail(), 'product' => TrcProduct::firstOrFail(), 'sizeGroup' => $sizeGroup,
+            'season' => TrcSeason::firstOrCreate(['code' => 'SS26'], ['name' => 'Spring/Summer 2026', 'year' => 2026, 'is_active' => true]),
+            'product' => TrcProduct::firstOrFail(), 'sizeGroup' => $sizeGroup,
             'fabric' => $fabric, 'front' => $front, 'back' => $back,
             'garmentParts' => $garmentParts->pluck('part')->values(),
             'lines' => $lines, 'operators' => $operators,
