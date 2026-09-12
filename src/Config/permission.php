@@ -56,7 +56,7 @@ return [
         'trc_fg_stock' => ['label' => 'FG Stock Report', 'permissions' => ['view' => 'View', 'all' => 'All']],
         'trc_reports' => [
             'label' => 'Reports & Dashboards',
-            'permissions' => ['view' => 'View', 'set_target' => 'Set Daily Target', 'all' => 'All'],
+            'permissions' => ['view' => 'View', 'set_target' => 'Set Daily Target', 'manage_quality_action' => 'Manage Quality Action', 'all' => 'All'],
         ],
         'trc_shipment' => [
             'label' => 'Shipment / Dispatch',

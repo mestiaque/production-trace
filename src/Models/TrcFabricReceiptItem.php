@@ -5,9 +5,11 @@ namespace ME\ProductionTrace\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Traits\HasAudit;
 
 class TrcFabricReceiptItem extends Model
 {
+    use HasAudit;
     protected $table = 'trc_fabric_receipt_items';
 
     protected $fillable = ['fabric_receipt_id', 'plan_line_id', 'fabric_id', 'lot', 'received_qty', 'uom', 'remarks'];

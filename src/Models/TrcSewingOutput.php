@@ -5,9 +5,11 @@ namespace ME\ProductionTrace\Models;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Traits\HasAudit;
 
 class TrcSewingOutput extends Model
 {
+    use HasAudit;
     protected $table = 'trc_sewing_outputs';
 
     protected $fillable = ['line_id', 'plan_line_id', 'size_id', 'operator_id', 'output_date', 'hour_slot', 'output_qty', 'entered_by'];

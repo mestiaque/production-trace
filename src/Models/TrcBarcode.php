@@ -6,9 +6,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Traits\HasAudit;
 
 class TrcBarcode extends Model
 {
+    use HasAudit;
     protected $table = 'trc_barcodes';
 
     protected $fillable = ['code', 'type', 'barcodeable_type', 'barcodeable_id', 'printed_count', 'is_active'];

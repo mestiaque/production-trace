@@ -47,6 +47,15 @@ class KpiService
         return $buyerInspectedQty > 0 ? round(($buyerApprovedQty / $buyerInspectedQty) * 100, 2) : 0.0;
     }
 
+    /**
+     * Right First Time % — passed without rework or reject, over total
+     * inspected.
+     */
+    public function rftPercent(float $passedFirstTimeQty, float $totalInspectedQty): float
+    {
+        return $totalInspectedQty > 0 ? round(($passedFirstTimeQty / $totalInspectedQty) * 100, 2) : 0.0;
+    }
+
     public function overallProductionAchievementPercent(float $overallFinalGoodOutput, float $overallPlannedTarget): float
     {
         return $overallPlannedTarget > 0 ? round(($overallFinalGoodOutput / $overallPlannedTarget) * 100, 2) : 0.0;

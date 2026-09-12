@@ -6,21 +6,21 @@ return [
     [
         'group_title' => '',
         [
-            'title'      => 'Production Management',
-            'icon'       => 'fa-solid fa-barcode',
+            'title' => 'Production Management',
+            'icon' => 'fa-solid fa-barcode',
             'icon_color' => 'text-purple',
             'permission' => '',
-            'order'      => 14,
-            'children'   => [
+            'order' => 14,
+            'children' => [
                 // ['title' => 'User Guideline', 'icon' => 'fa-solid fa-book-open', 'icon_color' => 'text-purple', 'permission' => '', 'route' => "$base/guide"],
                 ['title' => 'Dashboard', 'icon' => 'fa-solid fa-gauge-high', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/dashboard"],
                 [
-                    'title'      => 'Masters',
-                    'icon'       => 'fa-solid fa-database',
+                    'title' => 'Masters',
+                    'icon' => 'fa-solid fa-database',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
-                        ['title' => 'Seasons', 'icon' => 'fa-solid fa-snowflake', 'icon_color' => 'text-purple', 'permission' => 'trc_season', 'route' => "$base/seasons"],
+                    'children' => [
+                        ['title' => 'Seasons', 'icon' => 'fa-solid fa-snowflake', 'icon_color' => 'text-purple', 'permission' => 'trc_season', 'route' => "$base/seasons", 'meta' => 'aaaaaaaa'],
                         ['title' => 'Products', 'icon' => 'fa-solid fa-shirt', 'icon_color' => 'text-purple', 'permission' => 'trc_product', 'route' => "$base/products"],
                         ['title' => 'Size Groups', 'icon' => 'fa-solid fa-ruler', 'icon_color' => 'text-purple', 'permission' => 'trc_size_group', 'route' => "$base/size-groups"],
                         ['title' => 'Fabrics', 'icon' => 'fa-solid fa-scroll', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric', 'route' => "$base/fabrics"],
@@ -45,11 +45,11 @@ return [
                 ['title' => 'Import Plan', 'icon' => 'fa-solid fa-file-import', 'icon_color' => 'text-purple', 'permission' => 'trc_production_plan_import', 'route' => "$base/production-plans/import"],
                 ['title' => 'Capacity Planning (IE)', 'icon' => 'fa-solid fa-gauge', 'icon_color' => 'text-purple', 'permission' => 'trc_capacity_plan', 'route' => "$base/capacity-plans"],
                 [
-                    'title'      => 'Fabric',
-                    'icon'       => 'fa-solid fa-scroll',
+                    'title' => 'Fabric',
+                    'icon' => 'fa-solid fa-scroll',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Fabric Receipts', 'icon' => 'fa-solid fa-truck-ramp-box', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric_receipt', 'route' => "$base/fabric-receipts"],
                         ['title' => 'Fabric Rolls', 'icon' => 'fa-solid fa-toilet-paper', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric_receipt', 'route' => "$base/fabric-rolls"],
                         ['title' => 'Fabric QC (4-Point)', 'icon' => 'fa-solid fa-magnifying-glass', 'icon_color' => 'text-purple', 'permission' => 'trc_fabric_inspection', 'route' => "$base/fabric-inspections"],
@@ -57,11 +57,11 @@ return [
                     ],
                 ],
                 [
-                    'title'      => 'Cutting',
-                    'icon'       => 'fa-solid fa-scissors',
+                    'title' => 'Cutting',
+                    'icon' => 'fa-solid fa-scissors',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Cuttings', 'icon' => 'fa-solid fa-scissors', 'icon_color' => 'text-purple', 'permission' => 'trc_cutting', 'route' => "$base/cuttings"],
                         ['title' => 'Bundles', 'icon' => 'fa-solid fa-box-archive', 'icon_color' => 'text-purple', 'permission' => 'trc_cutting', 'route' => "$base/bundles"],
                         ['title' => 'Bundle QC (Scan)', 'icon' => 'fa-solid fa-magnifying-glass-chart', 'icon_color' => 'text-purple', 'permission' => 'trc_bundle_qc', 'route' => "$base/bundle-qc"],
@@ -69,20 +69,20 @@ return [
                     ],
                 ],
                 [
-                    'title'      => 'Embroidery & Print',
-                    'icon'       => 'fa-solid fa-stamp',
+                    'title' => 'Embroidery & Print',
+                    'icon' => 'fa-solid fa-stamp',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Process Jobs', 'icon' => 'fa-solid fa-stamp', 'icon_color' => 'text-purple', 'permission' => 'trc_part_process', 'route' => "$base/part-process-jobs"],
                     ],
                 ],
                 [
-                    'title'      => 'Sewing',
-                    'icon'       => 'fa-solid fa-shirt',
+                    'title' => 'Sewing',
+                    'icon' => 'fa-solid fa-shirt',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Bundle Input Scan', 'icon' => 'fa-solid fa-arrow-right-to-bracket', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_input', 'route' => "$base/sewing-inputs"],
                         ['title' => 'Piece Output Scan', 'icon' => 'fa-solid fa-arrow-right-from-bracket', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_output', 'route' => "$base/sewing-outputs"],
                         ['title' => 'Target vs Output Board', 'icon' => 'fa-solid fa-chart-column', 'icon_color' => 'text-purple', 'permission' => 'trc_sewing_board', 'route' => "$base/sewing-board"],
@@ -93,54 +93,62 @@ return [
                     ],
                 ],
                 [
-                    'title'      => 'Washing & Garment Print',
-                    'icon'       => 'fa-solid fa-soap',
+                    'title' => 'Washing & Garment Print',
+                    'icon' => 'fa-solid fa-soap',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Process Jobs', 'icon' => 'fa-solid fa-soap', 'icon_color' => 'text-purple', 'permission' => 'trc_garment_process', 'route' => "$base/garment-process-jobs"],
                     ],
                 ],
                 [
-                    'title'      => 'Finishing & Final QC',
-                    'icon'       => 'fa-solid fa-check-double',
+                    'title' => 'Finishing & Final QC',
+                    'icon' => 'fa-solid fa-check-double',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Finishing Scan', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_finishing', 'route' => "$base/finishing"],
                         ['title' => 'Internal Final QC (AQL)', 'icon' => 'fa-solid fa-clipboard-check', 'icon_color' => 'text-purple', 'permission' => 'trc_internal_final_qc', 'route' => "$base/internal-final-qc"],
                         ['title' => 'Buyer Inspection & Approval', 'icon' => 'fa-solid fa-user-tie', 'icon_color' => 'text-purple', 'permission' => 'trc_buyer_inspection', 'route' => "$base/buyer-inspections"],
                     ],
                 ],
                 [
-                    'title'      => 'Packing',
-                    'icon'       => 'fa-solid fa-box',
+                    'title' => 'Packing',
+                    'icon' => 'fa-solid fa-box',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Packing Lists', 'icon' => 'fa-solid fa-box', 'icon_color' => 'text-purple', 'permission' => 'trc_packing_list', 'route' => "$base/packing-lists"],
                     ],
                 ],
                 [
-                    'title'      => 'FG Store & Dispatch',
-                    'icon'       => 'fa-solid fa-warehouse',
+                    'title' => 'FG Store & Dispatch',
+                    'icon' => 'fa-solid fa-warehouse',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'FG Receipts', 'icon' => 'fa-solid fa-dolly', 'icon_color' => 'text-purple', 'permission' => 'trc_fg_receipt', 'route' => "$base/fg-receipts"],
                         ['title' => 'FG Stock Report', 'icon' => 'fa-solid fa-boxes-stacked', 'icon_color' => 'text-purple', 'permission' => 'trc_fg_stock', 'route' => "$base/fg-stock"],
                         ['title' => 'Shipments', 'icon' => 'fa-solid fa-ship', 'icon_color' => 'text-purple', 'permission' => 'trc_shipment', 'route' => "$base/shipments"],
                     ],
                 ],
                 [
-                    'title'      => 'Reports & Dashboards',
-                    'icon'       => 'fa-solid fa-chart-line',
+                    'title' => 'Reports & Dashboards',
+                    'icon' => 'fa-solid fa-chart-line',
                     'icon_color' => 'text-purple',
                     'permission' => '',
-                    'children'   => [
+                    'children' => [
                         ['title' => 'Daily Target/Achievement/DHU', 'icon' => 'fa-solid fa-table-list', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/daily-kpi"],
                         ['title' => 'Order/PO Status', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/order-status"],
                         ['title' => 'WIP Report', 'icon' => 'fa-solid fa-layer-group', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/wip"],
+                        ['title' => 'Extended Reports', 'icon' => 'fa-solid fa-file-lines', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended"],
+                        ['title' => 'Daily Cutting Production', 'icon' => 'fa-solid fa-scissors', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended/daily_cutting", 'meta' => 'DAILY CUTTING PRODUCTION REPORT'],
+                        ['title' => 'Order / PO Status (Extended)', 'icon' => 'fa-solid fa-list-check', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended/order_po_status", 'meta' => 'DAILY ORDER / PO STATUS REPORT'],
+                        ['title' => 'Sewing Input–Output–WIP', 'icon' => 'fa-solid fa-arrows-left-right-to-line', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended/sewing_io_wip", 'meta' => 'DAILY SEWING INPUT–OUTPUT–WIP REPORT'],
+                        ['title' => 'Finishing & Packing', 'icon' => 'fa-solid fa-box', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended/finishing_packing", 'meta' => 'DAILY FINISHING & PACKING REPORT'],
+                        ['title' => 'Quality DHU & RFT', 'icon' => 'fa-solid fa-chart-pie', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended/quality_dhu_rft", 'meta' => 'DAILY QUALITY DHU & RFT REPORT'],
+                        ['title' => 'Pre-Production Readiness', 'icon' => 'fa-solid fa-clipboard-check', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended/pre_production_readiness", 'meta' => 'PRE-PRODUCTION READINESS REPORT'],
+                        ['title' => 'Material Shortage', 'icon' => 'fa-solid fa-triangle-exclamation', 'icon_color' => 'text-purple', 'permission' => 'trc_reports', 'route' => "$base/reports/extended/material_shortage", 'meta' => 'DAILY MATERIAL SHORTAGE REPORT'],
                     ],
                 ],
             ],

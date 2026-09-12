@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use App\Traits\HasAudit;
 
 /**
  * work/prompt2.md §5.11 — append-only, no updates/deletes; corrections are
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class TrcStageScan extends Model
 {
+    use HasAudit;
     protected $table = 'trc_stage_scans';
 
     const UPDATED_AT = null;

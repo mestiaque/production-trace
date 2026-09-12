@@ -4,9 +4,11 @@ namespace ME\ProductionTrace\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Traits\HasAudit;
 
 class TrcSewingQcDefect extends Model
 {
+    use HasAudit;
     public $timestamps = true;
 
     protected $table = 'trc_sewing_qc_defects';

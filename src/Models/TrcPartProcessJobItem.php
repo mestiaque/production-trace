@@ -5,9 +5,11 @@ namespace ME\ProductionTrace\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Traits\HasAudit;
 
 class TrcPartProcessJobItem extends Model
 {
+    use HasAudit;
     protected $table = 'trc_part_process_job_items';
 
     protected $fillable = ['job_id', 'bundle_id', 'issue_qty', 'receive_qty', 'loss_qty', 'reject_qty', 'status'];

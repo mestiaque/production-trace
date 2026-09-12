@@ -5,9 +5,11 @@ namespace ME\ProductionTrace\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Traits\HasAudit;
 
 class TrcPlanLineSize extends Model
 {
+    use HasAudit;
     protected $table = 'trc_plan_line_sizes';
 
     protected $fillable = [

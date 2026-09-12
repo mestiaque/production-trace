@@ -38,6 +38,7 @@ use ME\ProductionTrace\Http\Controllers\TrcFgStockController;
 use ME\ProductionTrace\Http\Controllers\TrcShipmentController;
 use ME\ProductionTrace\Http\Controllers\TrcTraceabilityController;
 use ME\ProductionTrace\Http\Controllers\TrcReportController;
+use ME\ProductionTrace\Http\Controllers\TrcExtendedReportController;
 use ME\ProductionTrace\Http\Controllers\TrcDashboardController;
 use ME\ProductionTrace\Http\Controllers\TrcScanController;
 use ME\ProductionTrace\Http\Controllers\TrcSeasonController;
@@ -206,6 +207,15 @@ Route::middleware($route['middleware'] ?? ['web', 'auth'])
         Route::post('reports/daily-target', [TrcReportController::class, 'setTarget'])->name('reports.daily-target');
         Route::get('reports/order-status', [TrcReportController::class, 'orderStatus'])->name('reports.order-status');
         Route::get('reports/wip', [TrcReportController::class, 'wip'])->name('reports.wip');
+
+        // src/work/report.md — the 6 extended daily reports built on top
+        // of data already tracked across production-trace + merchandising-
+        // trace (see TrcExtendedReportService for the column→source mapping).
+        Route::get('reports/extended', [TrcExtendedReportController::class, 'index'])->name('reports.extended.index');
+        Route::get('reports/extended/{key}', [TrcExtendedReportController::class, 'show'])->name('reports.extended.show');
+        Route::get('reports/extended/{key}/export/excel', [TrcExtendedReportController::class, 'exportExcel'])->name('reports.extended.export.excel');
+        Route::get('reports/extended/{key}/export/pdf', [TrcExtendedReportController::class, 'exportPdf'])->name('reports.extended.export.pdf');
+        Route::post('reports/extended/quality-action', [TrcExtendedReportController::class, 'saveQualityAction'])->name('reports.extended.quality-action.save');
 
         // Phase 2 — Production Plan (see work/prompt2.md §16, P2). Import
         // routes are registered before the {plan} resource so "import"

@@ -3,9 +3,11 @@
 namespace ME\ProductionTrace\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasAudit;
 
 class TrcAqlTable extends Model
 {
+    use HasAudit;
     public $timestamps = true;
 
     protected $table = 'trc_aql_tables';
